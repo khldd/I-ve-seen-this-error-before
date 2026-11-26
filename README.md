@@ -112,6 +112,8 @@ tests/
 |---|---|
 | Khaled | Capture & store, normalization/fingerprinting/redaction, retrieval, LangGraph agent, MCP |
 | Haider | Bug zoo & eval datasets, external KB ingestion, generation benchmark, fine-tuning, web UI |
+| Malak Ghannouchi | MCP server and demo client, web UI (with Haider), report and documentation |
+| Ikram Ferchichi | Evaluation: questions, qrels, retrieval and generation benchmarks (with Haider) |
 
 ## Documentation
 
