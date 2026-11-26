@@ -1,0 +1,10 @@
+{
+  "questions": 150,
+  "answerable": 120,
+  "unanswerable": 30,
+  "bugs": 30,
+  "generated_on": "2026-11-26",
+  "python": "3.12.3",
+  "platform": "Linux",
+  "note": "Error texts are real Python output; they depend on the Python version."
+}

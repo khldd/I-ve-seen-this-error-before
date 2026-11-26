@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 # Bump when the algorithm changes, so old and new fingerprints are never compared by accident.
-FINGERPRINT_VERSION = 1
+FINGERPRINT_VERSION = 2
 
 _MAX_USER_FRAMES = 3
 _UNKNOWN_TYPE = "Unknown"
@@ -45,6 +45,9 @@ _IDENTIFIER_LIKE = re.compile(r"[\w.-]{1,64}")
 # Standalone numbers only: version numbers (2.28.1), words with digits (utf8) and the number
 # after "Errno" (which identifies the error) are left alone.
 _NUMBER = re.compile(r"(?<![\w.<])(?<!Errno )\d+(?![\w>]|\.\d)")
+# A measured value such as a duration (0.1999906679999981 seconds) changes on every run. Five
+# or more decimals never occur in version numbers, so those are templated too.
+_LONG_DECIMAL = re.compile(r"(?<![\w.<])\d+\.\d{5,}(?![\w>])")
 
 
 @dataclass(frozen=True, slots=True)
@@ -156,9 +159,10 @@ def message_template(message: str) -> str:
 
     Returns:
         The message with data strings replaced by ``<STR>``, standalone numbers replaced by
-        ``<N>`` and whitespace collapsed.
+        ``<N>`` (as are long measured decimals such as durations) and whitespace collapsed.
     """
     message = _QUOTED.sub(_template_quoted, message)
+    message = _LONG_DECIMAL.sub("<N>", message)
     message = _NUMBER.sub("<N>", message)
     return " ".join(message.split())
 

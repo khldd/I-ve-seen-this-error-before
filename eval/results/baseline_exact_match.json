@@ -1,0 +1,601 @@
+{
+  "date": "2026-11-26",
+  "git_commit": null,
+  "dataset": "eval/datasets/questions.jsonl",
+  "strategies": {
+    "raw_text": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "overall": {
+        "mrr": 0.0,
+        "recall@1": 0.0,
+        "precision@1": 0.0,
+        "recall@3": 0.0,
+        "precision@3": 0.0,
+        "recall@5": 0.0,
+        "precision@5": 0.0
+      },
+      "by_variant": {
+        "combo": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "lines": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "path": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "rename": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "windows": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        }
+      },
+      "by_category": {
+        "arithmetic": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "attribute_none": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "encoding": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "file_path": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "import": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "key_index": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "name": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "parsing": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "recursion": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "removed_api": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "runtime": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "shape": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "syntax": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "timeout": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "type_value": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        }
+      },
+      "false_accept_rate": 0.0
+    },
+    "normalized_text": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "overall": {
+        "mrr": 0.6083,
+        "recall@1": 0.6083,
+        "precision@1": 0.6083,
+        "recall@3": 0.6083,
+        "precision@3": 0.2028,
+        "recall@5": 0.6083,
+        "precision@5": 0.1217
+      },
+      "by_variant": {
+        "combo": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "lines": {
+          "mrr": 0.9583,
+          "recall@1": 0.9583,
+          "precision@1": 0.9583,
+          "recall@3": 0.9583,
+          "precision@3": 0.3194,
+          "recall@5": 0.9583,
+          "precision@5": 0.1917
+        },
+        "path": {
+          "mrr": 0.9583,
+          "recall@1": 0.9583,
+          "precision@1": 0.9583,
+          "recall@3": 0.9583,
+          "precision@3": 0.3194,
+          "recall@5": 0.9583,
+          "precision@5": 0.1917
+        },
+        "rename": {
+          "mrr": 0.1667,
+          "recall@1": 0.1667,
+          "precision@1": 0.1667,
+          "recall@3": 0.1667,
+          "precision@3": 0.0556,
+          "recall@5": 0.1667,
+          "precision@5": 0.0333
+        },
+        "windows": {
+          "mrr": 0.9583,
+          "recall@1": 0.9583,
+          "precision@1": 0.9583,
+          "recall@3": 0.9583,
+          "precision@3": 0.3194,
+          "recall@5": 0.9583,
+          "precision@5": 0.1917
+        }
+      },
+      "by_category": {
+        "arithmetic": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "attribute_none": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "encoding": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "file_path": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "import": {
+          "mrr": 0.8,
+          "recall@1": 0.8,
+          "precision@1": 0.8,
+          "recall@3": 0.8,
+          "precision@3": 0.2667,
+          "recall@5": 0.8,
+          "precision@5": 0.16
+        },
+        "key_index": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "name": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "parsing": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "recursion": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "removed_api": {
+          "mrr": 0.6667,
+          "recall@1": 0.6667,
+          "precision@1": 0.6667,
+          "recall@3": 0.6667,
+          "precision@3": 0.2222,
+          "recall@5": 0.6667,
+          "precision@5": 0.1333
+        },
+        "runtime": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "shape": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "syntax": {
+          "mrr": 0.8,
+          "recall@1": 0.8,
+          "precision@1": 0.8,
+          "recall@3": 0.8,
+          "precision@3": 0.2667,
+          "recall@5": 0.8,
+          "precision@5": 0.16
+        },
+        "timeout": {
+          "mrr": 0.0,
+          "recall@1": 0.0,
+          "precision@1": 0.0,
+          "recall@3": 0.0,
+          "precision@3": 0.0,
+          "recall@5": 0.0,
+          "precision@5": 0.0
+        },
+        "type_value": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        }
+      },
+      "false_accept_rate": 0.0
+    },
+    "fingerprint": {
+      "n_answerable": 120,
+      "n_unanswerable": 30,
+      "overall": {
+        "mrr": 0.6417,
+        "recall@1": 0.6417,
+        "precision@1": 0.6417,
+        "recall@3": 0.6417,
+        "precision@3": 0.2139,
+        "recall@5": 0.6417,
+        "precision@5": 0.1283
+      },
+      "by_variant": {
+        "combo": {
+          "mrr": 0.0417,
+          "recall@1": 0.0417,
+          "precision@1": 0.0417,
+          "recall@3": 0.0417,
+          "precision@3": 0.0139,
+          "recall@5": 0.0417,
+          "precision@5": 0.0083
+        },
+        "lines": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "precision@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "recall@5": 1.0,
+          "precision@5": 0.2
+        },
+        "path": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "precision@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "recall@5": 1.0,
+          "precision@5": 0.2
+        },
+        "rename": {
+          "mrr": 0.1667,
+          "recall@1": 0.1667,
+          "precision@1": 0.1667,
+          "recall@3": 0.1667,
+          "precision@3": 0.0556,
+          "recall@5": 0.1667,
+          "precision@5": 0.0333
+        },
+        "windows": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "precision@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "recall@5": 1.0,
+          "precision@5": 0.2
+        }
+      },
+      "by_category": {
+        "arithmetic": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "attribute_none": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "encoding": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "file_path": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "import": {
+          "mrr": 0.8,
+          "recall@1": 0.8,
+          "precision@1": 0.8,
+          "recall@3": 0.8,
+          "precision@3": 0.2667,
+          "recall@5": 0.8,
+          "precision@5": 0.16
+        },
+        "key_index": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "name": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "parsing": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "recursion": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "removed_api": {
+          "mrr": 0.6667,
+          "recall@1": 0.6667,
+          "precision@1": 0.6667,
+          "recall@3": 0.6667,
+          "precision@3": 0.2222,
+          "recall@5": 0.6667,
+          "precision@5": 0.1333
+        },
+        "runtime": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "shape": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "syntax": {
+          "mrr": 1.0,
+          "recall@1": 1.0,
+          "precision@1": 1.0,
+          "recall@3": 1.0,
+          "precision@3": 0.3333,
+          "recall@5": 1.0,
+          "precision@5": 0.2
+        },
+        "timeout": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        },
+        "type_value": {
+          "mrr": 0.6,
+          "recall@1": 0.6,
+          "precision@1": 0.6,
+          "recall@3": 0.6,
+          "precision@3": 0.2,
+          "recall@5": 0.6,
+          "precision@5": 0.12
+        }
+      },
+      "false_accept_rate": 0.0
+    }
+  }
+}

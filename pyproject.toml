@@ -4,7 +4,12 @@ version = "0.0.1"
 description = "steb (seen this error before) - a personal error memory for developers."
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Khaled" }, { name = "Haider" }]
+authors = [
+    { name = "Khaled" },
+    { name = "Haider" },
+    { name = "Malak Ghannouchi" },
+    { name = "Ikram Ferchichi" },
+]
 # Runtime dependencies are added phase by phase as features land (see CLAUDE.md roadmap).
 dependencies = [
     "pydantic-settings>=2.16.2",
@@ -36,6 +41,8 @@ packages = ["src/steb"]
 line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
+# The bug zoo scripts crash on purpose and are not meant to be lint-clean.
+extend-exclude = ["eval/bug_zoo/cases"]
 
 [tool.ruff.lint]
 select = [
@@ -54,6 +61,8 @@ convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]
+# Lab-style benchmark scripts: flat, numbered, one docstring at the top.
+"eval/scripts/**" = ["D", "E402", "N999", "S"]
 
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]

@@ -107,6 +107,10 @@ def test_non_python_error_still_gets_type_and_message() -> None:
         ("list index 5 out of range", "list index <N> out of range"),
         ("[Errno 2] No such file: '<PATH>/input.csv'", "[Errno 2] No such file: '<STR>'"),
         ("needs requests 2.28.1 or newer", "needs requests 2.28.1 or newer"),
+        # found by the bug zoo benchmark: a measured duration is different on every run
+        ("timed out after 0.1999906679999981 seconds", "timed out after <N> seconds"),
+        ("timed out after 0.2 seconds", "timed out after 0.2 seconds"),
+        ("requires Python 3.12", "requires Python 3.12"),
         ("can't open file, don't retry", "can't open file, don't retry"),
         ("value   with    spaces", "value with spaces"),
     ],

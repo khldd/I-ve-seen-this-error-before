@@ -134,3 +134,41 @@ Format: date, decision, alternatives considered, why.
 - **Alternatives**: read `os.environ` directly; `argparse`.
 - **Why**: follows the rule of adding dependencies in the phase that first uses them; validation
   happens in one place; keys do not leak into logs or `repr`.
+
+### 2026-11-26 — The benchmark follows the course lab format
+
+- **Decision**: questions in `questions.jsonl` (`query_id`, `question`, `answer`, `source`), relevance
+  judgments in `qrels.json`, metrics `precision(k, q_rels, q_ret)` and `recall(k, ...)` taken from the lab
+  notebook, scripts numbered `01-`, `02-`, `03-` like `labs/05-Evaluation`. MRR, the per-variant and
+  per-category breakdown and the false accept rate are added on top.
+- **Alternatives**: our own format; a benchmarking framework.
+- **Why**: the project is graded against what is taught in class; reusing the format keeps the
+  benchmark readable for the course and lets the same code evaluate BM25, dense and hybrid later.
+
+### 2026-11-26 — Bug zoo: real runs, standard library only, held-out bugs as the unanswerable set
+
+- **Decision**: 30 scripts that crash for real, using only the standard library and no network; 24 go
+  into the memory and 6 are held out. Variants are produced by running the script again after changing
+  the folder, line numbers, identifier names or file name; only the folder part of file paths is
+  rewritten afterwards.
+- **Alternatives**: hand-written error texts; LLM-generated errors; a bug zoo with third-party packages.
+- **Why**: real output keeps the dataset honest (exact traceback format, caret lines, library
+  frames); the ground truth is known by construction; no installation is needed to reproduce it.
+  Held-out bugs include same-exception-different-cause cases, so abstention is tested against hard negatives.
+
+### 2026-11-26 — The benchmark found a fingerprint flaw: measured decimals; version bumped to 2
+
+- **Decision**: in message templates, decimals with 5 or more decimal digits become `<N>`. Short
+  decimals (versions such as `3.12`, `2.28.1`) are kept. `FINGERPRINT_VERSION` goes from 1 to 2.
+- **Alternatives**: replace every decimal; edit the zoo so the message is stable.
+- **Why**: `subprocess.TimeoutExpired` prints the measured duration (`0.1999906679999981 seconds`), so
+  the same bug got a different fingerprint on every run. The first benchmark run showed it (recall
+  0.96 instead of 1.00 on the path, windows and lines variants). The rule is narrow so that version
+  numbers still identify bugs. The version bump follows the module's own rule.
+
+### 2026-11-26 — First benchmark: exact matching solves moves, not renames
+
+- **Result** (recall@1, `eval/results/baseline_exact_match.json`): fingerprint 1.00 on path, windows
+  and lines, 0.17 on rename, 0.04 on combo, 0.64 overall; raw text 0.00; false accept rate 0.
+- **Consequence**: the fingerprint stays the fast exact path; fuzzy matching must come from retrieval
+  (Phase 4). Renamed functions change the frames and the message, so no exact key can match them.

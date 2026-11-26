@@ -1,0 +1,306 @@
+[
+  {
+    "id": "key_error_config",
+    "category": "key_index",
+    "exc_type": "KeyError",
+    "in_memory": true,
+    "fix_note": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+    "rename": {
+      "get_timeout": "read_timeout",
+      "load_config": "read_config"
+    }
+  },
+  {
+    "id": "index_error_empty_results",
+    "category": "key_index",
+    "exc_type": "IndexError",
+    "in_memory": true,
+    "fix_note": "search() can return an empty list; check `if results` before taking results[0].",
+    "rename": {
+      "search": "find_docs",
+      "best_match": "top_hit"
+    }
+  },
+  {
+    "id": "type_error_concat_int",
+    "category": "type_value",
+    "exc_type": "TypeError",
+    "in_memory": true,
+    "fix_note": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+    "rename": {
+      "describe": "summarize"
+    }
+  },
+  {
+    "id": "value_error_int_parse",
+    "category": "type_value",
+    "exc_type": "ValueError",
+    "in_memory": true,
+    "fix_note": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+    "rename": {
+      "parse_port": "read_port"
+    }
+  },
+  {
+    "id": "attribute_error_none_match",
+    "category": "attribute_none",
+    "exc_type": "AttributeError",
+    "in_memory": true,
+    "fix_note": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+    "rename": {
+      "extract_version": "parse_version"
+    }
+  },
+  {
+    "id": "module_not_found_package",
+    "category": "import",
+    "exc_type": "ModuleNotFoundError",
+    "in_memory": true,
+    "fix_note": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+    "rename": {
+      "read_rows": "load_rows"
+    }
+  },
+  {
+    "id": "import_error_moved_name",
+    "category": "import",
+    "exc_type": "ImportError",
+    "in_memory": true,
+    "fix_note": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+    "rename": {
+      "build_query": "make_query"
+    }
+  },
+  {
+    "id": "file_not_found_relative",
+    "category": "file_path",
+    "exc_type": "FileNotFoundError",
+    "in_memory": true,
+    "fix_note": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+    "rename": {
+      "read_settings": "load_settings"
+    }
+  },
+  {
+    "id": "unicode_decode_utf16",
+    "category": "encoding",
+    "exc_type": "UnicodeDecodeError",
+    "in_memory": true,
+    "fix_note": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+    "rename": {
+      "read_sample": "load_sample"
+    }
+  },
+  {
+    "id": "json_decode_single_quotes",
+    "category": "parsing",
+    "exc_type": "json.decoder.JSONDecodeError",
+    "in_memory": true,
+    "fix_note": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+    "rename": {
+      "parse_payload": "decode_payload"
+    }
+  },
+  {
+    "id": "zero_division_empty_list",
+    "category": "arithmetic",
+    "exc_type": "ZeroDivisionError",
+    "in_memory": true,
+    "fix_note": "average() divided by len(values) == 0; return 0.0 for an empty list.",
+    "rename": {
+      "average": "mean"
+    }
+  },
+  {
+    "id": "recursion_missing_base",
+    "category": "recursion",
+    "exc_type": "RecursionError",
+    "in_memory": true,
+    "fix_note": "The recursive function had no base case; add `if n <= 1: return 1`.",
+    "rename": {
+      "factorial": "fact"
+    }
+  },
+  {
+    "id": "unpack_too_many_values",
+    "category": "type_value",
+    "exc_type": "ValueError",
+    "in_memory": true,
+    "fix_note": "The row has more columns than names: use `name, age, *_ = row` to ignore the extras.",
+    "rename": {
+      "split_row": "unpack_row"
+    }
+  },
+  {
+    "id": "zip_strict_length_mismatch",
+    "category": "shape",
+    "exc_type": "ValueError",
+    "in_memory": true,
+    "fix_note": "The two lists have different lengths: fix the data, or drop strict=True to truncate.",
+    "rename": {
+      "pair_up": "match_scores"
+    }
+  },
+  {
+    "id": "removed_collections_mapping",
+    "category": "removed_api",
+    "exc_type": "AttributeError",
+    "in_memory": true,
+    "fix_note": "collections.Mapping was removed in Python 3.10: use collections.abc.Mapping.",
+    "rename": {
+      "is_mapping": "looks_like_mapping"
+    }
+  },
+  {
+    "id": "removed_inspect_getargspec",
+    "category": "removed_api",
+    "exc_type": "AttributeError",
+    "in_memory": true,
+    "fix_note": "inspect.getargspec was removed in Python 3.11: use inspect.getfullargspec.",
+    "rename": {
+      "argument_names": "list_arguments",
+      "handler": "serve"
+    }
+  },
+  {
+    "id": "removed_asyncio_coroutine",
+    "category": "removed_api",
+    "exc_type": "AttributeError",
+    "in_memory": true,
+    "fix_note": "@asyncio.coroutine was removed in Python 3.11: rewrite as `async def` with await.",
+    "rename": {
+      "fetch_value": "get_value"
+    }
+  },
+  {
+    "id": "subprocess_timeout_expired",
+    "category": "timeout",
+    "exc_type": "subprocess.TimeoutExpired",
+    "in_memory": true,
+    "fix_note": "The child needs about a second and the timeout was 0.2 s: raise the timeout to 5 s.",
+    "rename": {
+      "run_job": "launch_job"
+    }
+  },
+  {
+    "id": "runtime_dict_changed_size",
+    "category": "runtime",
+    "exc_type": "RuntimeError",
+    "in_memory": true,
+    "fix_note": "Never delete from a dict while iterating it: loop over list(cache.items()).",
+    "rename": {
+      "prune": "clean_cache"
+    }
+  },
+  {
+    "id": "name_error_typo",
+    "category": "name",
+    "exc_type": "NameError",
+    "in_memory": true,
+    "fix_note": "Typo: the variable is `total`, not `totl`.",
+    "rename": {
+      "total_price": "sum_prices"
+    }
+  },
+  {
+    "id": "unbound_local_counter",
+    "category": "name",
+    "exc_type": "UnboundLocalError",
+    "in_memory": true,
+    "fix_note": "Assigning to count makes it local: declare `global count` (or pass it in).",
+    "rename": {
+      "increment": "bump"
+    }
+  },
+  {
+    "id": "type_error_missing_argument",
+    "category": "type_value",
+    "exc_type": "TypeError",
+    "in_memory": true,
+    "fix_note": "greet() needs two arguments: pass the greeting as well.",
+    "rename": {
+      "greet": "salute"
+    }
+  },
+  {
+    "id": "type_error_unsupported_operand",
+    "category": "type_value",
+    "exc_type": "TypeError",
+    "in_memory": true,
+    "fix_note": "Cannot add int and str: convert the offset with int() first.",
+    "rename": {
+      "add_offset": "shift"
+    }
+  },
+  {
+    "id": "syntax_error_unclosed_paren",
+    "category": "syntax",
+    "exc_type": "SyntaxError",
+    "in_memory": true,
+    "fix_note": "A closing parenthesis was missing at the end of the print(sum(...)) line.",
+    "rename": {
+      "main": "run_all"
+    }
+  },
+  {
+    "id": "key_error_environment",
+    "category": "key_index",
+    "exc_type": "KeyError",
+    "in_memory": false,
+    "fix_note": "The environment variable is not set: use os.environ.get with a default.",
+    "rename": {
+      "database_url": "read_database_url"
+    }
+  },
+  {
+    "id": "overflow_math_exp",
+    "category": "arithmetic",
+    "exc_type": "OverflowError",
+    "in_memory": false,
+    "fix_note": "math.exp overflows above about 709: clamp the exponent.",
+    "rename": {
+      "growth": "scale_factor"
+    }
+  },
+  {
+    "id": "type_error_none_subscript",
+    "category": "attribute_none",
+    "exc_type": "TypeError",
+    "in_memory": false,
+    "fix_note": "find_user() returns None when nobody matches: check the result before indexing it.",
+    "rename": {
+      "find_user": "lookup_user",
+      "first_letter": "initial"
+    }
+  },
+  {
+    "id": "type_error_unhashable_list",
+    "category": "type_value",
+    "exc_type": "TypeError",
+    "in_memory": false,
+    "fix_note": "A list cannot be a dict key: convert it to a tuple first.",
+    "rename": {
+      "index_by_position": "build_index"
+    }
+  },
+  {
+    "id": "value_error_math_domain",
+    "category": "arithmetic",
+    "exc_type": "ValueError",
+    "in_memory": false,
+    "fix_note": "math.sqrt rejects negative numbers: take abs() or validate the input.",
+    "rename": {
+      "side_length": "edge_length"
+    }
+  },
+  {
+    "id": "runtime_generator_stopiteration",
+    "category": "runtime",
+    "exc_type": "RuntimeError",
+    "in_memory": false,
+    "fix_note": "Raising StopIteration inside a generator is an error since 3.7: use return.",
+    "rename": {
+      "numbers": "count_up"
+    }
+  }
+]

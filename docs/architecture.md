@@ -1,6 +1,6 @@
 # Architecture
 
-> Phases 0 and 1 are documented. Sections marked _TODO_ are filled in as each phase lands.
+> Phases 0, 1 and 2 are documented. Sections marked _TODO_ are filled in as each phase lands.
 
 ## Overview
 
@@ -142,8 +142,45 @@ _TODO (Phases 3, 5)._
 - On a repeated error, `steb run` reports `seen this error before!`, the occurrence count and the
   most recent fix.
 
+### Bug zoo and benchmark (`eval/`, `src/steb/zoo`)
+
+Implemented in Phase 2. Follows the course labs (`labs/05-Evaluation`).
+
+```
+catalog.json + cases/<id>/{buggy,fixed}.py
+      |  build_memory: steb run + steb fix, original run     -> data/zoo.db (gitignored)
+      |  build_questions: 5 variants per bug, really executed -> questions.jsonl
+      |  build_qrels                                          -> qrels.json, memory.json
+      v
+evaluate(retriever, questions, qrels) -> precision / recall @k, MRR, false accept rate
+      -> eval/results/*.json (tagged with the git commit)
+```
+
+- `eval/bug_zoo`: 30 scripts using only the standard library, no network. Each has a category,
+  the exception it must raise, a reference fix note and an identifier rename map. 24 are put in
+  the memory; 6 are held out. Held-out bugs include hard negatives (a `KeyError` caused by a
+  missing environment variable, while the memory holds a `KeyError` caused by a config key).
+- `variants.py`: a variant changes what is superficial: folder (`path`), Windows paths
+  (`windows`), line numbers (`lines`), function names (`rename`), or file name + folder + lines
+  + names (`combo`). The script is really executed; only the folder part of file paths is
+  rewritten afterwards to look like another machine.
+- `build.py`: `build_memory` records each bug through `run_and_capture`, the code behind
+  `steb run`, then `add_fix`; it fails if two bugs share a fingerprint. `build_questions` gives
+  150 questions (`query_id`, `question` = the error text, `answer` = the reference fix,
+  `source` = bug id, `kind`, `category`, `variant`). `build_qrels` gives `{query_id: [error id]}`
+  with an empty list for unanswerable questions.
+- `metrics.py`: `precision` and `recall` as in the lab notebook, plus `reciprocal_rank` (MRR)
+  and `evaluate`, which reports overall, per variant, per category and the false accept rate.
+- `baselines.py`: three exact-match strategies (raw text, normalized text, fingerprint).
+- Run order: `eval/scripts/01-generate_questions.py`, `02-building_qrels.py`,
+  `03-benchmarking_retrieval.py`.
+
+Known limits: error texts depend on the Python version (messages and tracebacks change), so the
+frozen dataset records the version in `questions.meta.json`; regenerate it after upgrading
+Python. The zoo covers Python only. Variants are synthetic: real developers' errors are messier.
+
 ### Retrieval (`src/steb/retrieval`)
-_TODO (Phase 4)._
+_TODO (Phase 4). The exact-match baselines in `steb.zoo.baselines` are the numbers to beat._
 
 ### Agent (`src/steb/agent`)
 _TODO (Phase 5)._
@@ -202,10 +239,11 @@ Adding fields later is done with a schema migration (see `user_version`).
 `fingerprint(normalized_text)` is the first 16 hex characters of the SHA-256 of these parts, joined
 by an invisible separator character:
 
-1. a version tag, `v1` (`FINGERPRINT_VERSION`), so fingerprints from different algorithms are never
+1. a version tag, `v2` (`FINGERPRINT_VERSION`), so fingerprints from different algorithms are never
    compared;
 2. the exception type, for example `KeyError`;
-3. the message template: standalone numbers become `<N>`, quoted strings that are not
+3. the message template: standalone numbers and long measured decimals (5+ decimals, such as
+   `0.1999906679999981 seconds`) become `<N>`, quoted strings that are not
    identifier-like become `<STR>`; identifier-like quotes (`'requests'`), version numbers and
    `Errno` codes are kept;
 4. the identifying frames, as `file:function` without line numbers: the last 3 project frames,

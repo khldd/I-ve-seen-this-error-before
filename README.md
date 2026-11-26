@@ -5,9 +5,9 @@ fixed it. When an error shows up again, it answers *"last time you fixed this by
 your past commit, your note, or a Stack Overflow / GitHub source. Coding agents (Claude Code,
 Claude Desktop, VS Code) can query it via MCP.
 
-> Status: **Phase 1 complete — the personal memory works** (capture, secret redaction,
-> normalization, fingerprinting, SQLite store, `steb` command line). Phase 2 (bug zoo and
-> evaluation dataset) is next. See the roadmap below.
+> Status: **Phase 2 complete — bug zoo, memory and evaluation dataset v1** on top of the Phase 1
+> personal memory (capture, secret redaction, normalization, fingerprinting, SQLite store,
+> `steb` command line). Phase 3 (external knowledge base ingestion) is next. See the roadmap below.
 > The idea in detail: [docs/pitch.md](docs/pitch.md).
 
 ## How it works
@@ -32,7 +32,7 @@ Claude Desktop, VS Code) can query it via MCP.
 | R1 | Document management: RAG, metadata, citations, docs | `src/steb/ingest`, `src/steb/store`, `docs/` | in progress (store, metadata, docs done; RAG and citations todo) |
 | R2 | Tool calling / MCP server (≥ 2 tools) + client | `src/steb/mcp_server`, `src/steb/mcp_client` | todo |
 | R3 | LangChain / LangGraph | `src/steb/agent` | todo |
-| R4 | Benchmarking: retrieval (Recall@k, MRR) + generation, ≥ 50 questions | `eval/` | todo |
+| R4 | Benchmarking: retrieval (Recall@k, MRR) + generation, ≥ 50 questions | `eval/`, `src/steb/zoo` | in progress (150 questions, qrels, exact-match baselines done; hybrid retrieval and generation todo) |
 | R5 | Web interface | `src/steb/web` (Streamlit) | todo |
 | R6 | Ingestion pipeline with metadata and updates | `src/steb/ingest`, `src/steb/store` | in progress (personal errors done; external KB and updates todo) |
 | R7 | Fine-tuning experiment vs baseline | `finetune/` | todo |
@@ -77,12 +77,39 @@ steb's own messages go to stderr, the wrapped command's output to stdout, and th
 code is passed through unchanged. Everything is redacted (API keys, passwords, emails, your
 username in paths) before it is stored.
 
-Usage instructions for the MCP server, web app and benchmarks will be added as each feature lands.
+## Evaluation (Phase 2)
+
+The benchmark follows the course labs (`labs/05-Evaluation`): `questions.jsonl`, `qrels.json`,
+then precision / recall at K. It is built from the **bug zoo** (`eval/bug_zoo`): 30 small Python
+scripts that crash on purpose, each with a fix. 24 of them go into the personal memory (run with
+`steb run`, fixed with `steb fix`); 6 are held out and give the *unanswerable* questions. Every
+bug is run again in 5 variants (other folder, Windows paths, other line numbers, renamed
+functions, everything at once), which gives **150 questions** (120 answerable, 30 unanswerable)
+with exact ground truth.
+
+```bash
+uv run python eval/scripts/01-generate_questions.py   # run the zoo -> eval/datasets/questions.jsonl
+uv run python eval/scripts/02-building_qrels.py       # build the memory + eval/datasets/qrels.json
+uv run python eval/scripts/03-benchmarking_retrieval.py   # -> eval/results/baseline_exact_match.json
+```
+
+First results (recall@1 of exact matching, from `eval/results/baseline_exact_match.json`):
+
+| Strategy | path | windows | lines | rename | combo | overall |
+|---|---|---|---|---|---|---|
+| raw text | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| normalized text | 0.96 | 0.96 | 0.96 | 0.17 | 0.00 | 0.61 |
+| fingerprint | 1.00 | 1.00 | 1.00 | 0.17 | 0.04 | 0.64 |
+
+Exact matching solves "same bug, other machine / other line" and fails when code was renamed.
+That gap is what hybrid retrieval (Phase 4) must close.
+
+Usage instructions for the MCP server and web app will be added as each feature lands.
 
 ## Repository layout
 
 ```
-src/steb/      capture, ingest, store, retrieval, agent, mcp_server, mcp_client, web, cli, config
+src/steb/      capture, ingest, store, zoo, retrieval, agent, mcp_server, mcp_client, web, cli, config
 eval/          bug_zoo, datasets, scripts, results
 finetune/      embedding fine-tuning experiment
 data/          local data (gitignored, populated by scripts)
@@ -96,8 +123,8 @@ tests/
 |---|---|---|
 | 0 | Scaffolding, tooling, pitch | done |
 | 1 | Capture CLI, SQLite store, normalization, fingerprinting, secret redaction | done |
-| 2 | Bug zoo + personal memory + eval dataset v1 | next |
-| 3 | External KB ingestion with dedup and incremental updates | todo |
+| 2 | Bug zoo + personal memory + eval dataset v1 | done |
+| 3 | External KB ingestion with dedup and incremental updates | next |
 | 4 | Hybrid retrieval (exact, BM25, dense, RRF, rerank) + retrieval benchmark | todo |
 | 5 | LangGraph agent with corrective loop, cited generation, citation verification | todo |
 | 6 | MCP server + demo client | todo |
@@ -112,6 +139,8 @@ tests/
 |---|---|
 | Khaled | Capture & store, normalization/fingerprinting/redaction, retrieval, LangGraph agent, MCP |
 | Haider | Bug zoo & eval datasets, external KB ingestion, generation benchmark, fine-tuning, web UI |
+| Malak Ghannouchi | MCP server and demo client, web UI (with Haider), report and documentation |
+| Ikram Ferchichi | Evaluation: questions, qrels, retrieval and generation benchmarks (with Haider) |
 
 ## Documentation
 

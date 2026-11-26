@@ -1,6 +1,6 @@
 # steb — seen this error before
 
-*Project proposal — Khaled & Haider*
+*Project proposal — Khaled, Haider, Malak Ghannouchi & Ikram Ferchichi*
 
 ## The problem
 
@@ -130,6 +130,8 @@ error logs to leave their machine. It runs on Windows, macOS and Linux.
 |---|---|
 | Khaled | Capture and storage, normalization / fingerprinting / redaction, hybrid retrieval, LangGraph agent, MCP server |
 | Haider | Bug zoo and evaluation datasets, external knowledge base ingestion, generation benchmark, embedding fine-tuning, web UI |
+| Malak Ghannouchi | MCP server and demo client, Streamlit web UI (with Haider), report and documentation |
+| Ikram Ferchichi | Evaluation: questions, qrels, retrieval and generation benchmarks (with Haider), result tables |
 
 We will build it in ten small, tested phases, from capture and storage, through retrieval, the
 agent and MCP, to benchmarks, fine-tuning and the UI. Every phase ends with passing tests and
