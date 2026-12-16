@@ -1,0 +1,54 @@
+{
+  "version": "1",
+  "runtime": "Python >=3.11",
+  "cases": [
+    {
+      "id": "bz-key-error",
+      "trigger": "key_error.py",
+      "fixed": "key_error_fixed.py",
+      "exception": "KeyError",
+      "fix": "Use get('name') or verify that the key exists before indexing.",
+      "error": "KeyError: 'name'"
+    },
+    {
+      "id": "bz-index-error",
+      "trigger": "index_error.py",
+      "fixed": "index_error_fixed.py",
+      "exception": "IndexError",
+      "fix": "Check whether the index is in range before accessing the list.",
+      "error": "IndexError: list index out of range"
+    },
+    {
+      "id": "bz-type-error",
+      "trigger": "type_error.py",
+      "fixed": "type_error_fixed.py",
+      "exception": "TypeError",
+      "fix": "Convert the string to an integer before adding it.",
+      "error": "TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+    },
+    {
+      "id": "bz-value-error",
+      "trigger": "value_error.py",
+      "fixed": "value_error_fixed.py",
+      "exception": "ValueError",
+      "fix": "Parse and validate the number inside a try/except ValueError block.",
+      "error": "invalid literal for int() with base 10: 'not-a-number'"
+    },
+    {
+      "id": "bz-file-not-found",
+      "trigger": "file_not_found.py",
+      "fixed": "file_not_found_fixed.py",
+      "exception": "FileNotFoundError",
+      "fix": "Check that the file exists or create it before opening.",
+      "error": "No such file or directory"
+    },
+    {
+      "id": "bz-module-not-found",
+      "trigger": "module_not_found.py",
+      "fixed": "module_not_found_fixed.py",
+      "exception": "ModuleNotFoundError",
+      "fix": "Install the package or import only modules that are installed.",
+      "error": "No module named 'steb_not_installed'"
+    }
+  ]
+}

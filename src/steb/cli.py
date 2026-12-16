@@ -9,11 +9,12 @@ phases.
 """
 
 import sys
+from pathlib import Path
 from typing import Annotated
 
 import typer
 
-from steb.commands import add_fix, run_command, show_error, show_recent
+from steb.commands import add_fix, ingest_external, run_command, show_error, show_recent
 from steb.config import get_settings
 from steb.store.database import ErrorStore
 
@@ -78,4 +79,29 @@ def show(error_id: Annotated[int, typer.Argument(help=_ID_HELP)]) -> None:
     """Show everything known about one error: fixes, occurrences and normalized text."""
     with _open_store() as store:
         code = show_error(store, error_id, out=sys.stdout, err=sys.stderr)
+    raise typer.Exit(code)
+
+
+@app.command()
+def ingest(
+    path: Annotated[Path, typer.Argument(help="JSON or JSON Lines knowledge file.")],
+    source: Annotated[
+        str,
+        typer.Option("--source", "-s", help="stackoverflow or github"),
+    ] = "stackoverflow",
+    prune: Annotated[
+        bool,
+        typer.Option("--prune", help="Mark documents omitted by this file as deleted."),
+    ] = False,
+) -> None:
+    """Ingest external knowledge incrementally, with redaction and content deduplication."""
+    with _open_store() as store:
+        code = ingest_external(
+            store,
+            path,
+            source,
+            prune_missing=prune,
+            out=sys.stdout,
+            err=sys.stderr,
+        )
     raise typer.Exit(code)

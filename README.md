@@ -5,9 +5,9 @@ fixed it. When an error shows up again, it answers *"last time you fixed this by
 your past commit, your note, or a Stack Overflow / GitHub source. Coding agents (Claude Code,
 Claude Desktop, VS Code) can query it via MCP.
 
-> Status: **Phase 1 complete — the personal memory works** (capture, secret redaction,
-> normalization, fingerprinting, SQLite store, `steb` command line). Phase 2 (bug zoo and
-> evaluation dataset) is next. See the roadmap below.
+> Status: **Phase 3 complete — the external knowledge ingestion pipeline is ready** (JSON/JSONL
+> input, redaction, content hashes, incremental updates and pruning). Phases 1 and 2 remain
+> complete. Phase 4 (hybrid retrieval) is next. See the roadmap below.
 > The idea in detail: [docs/pitch.md](docs/pitch.md).
 
 ## How it works
@@ -29,12 +29,12 @@ Claude Desktop, VS Code) can query it via MCP.
 
 | Req | Description | Where | Status |
 |---|---|---|---|
-| R1 | Document management: RAG, metadata, citations, docs | `src/steb/ingest`, `src/steb/store`, `docs/` | in progress (store, metadata, docs done; RAG and citations todo) |
+| R1 | Document management: RAG, metadata, citations, docs | `src/steb/ingest`, `src/steb/store`, `docs/` | in progress (store, metadata, external ingestion done; RAG and citations todo) |
 | R2 | Tool calling / MCP server (≥ 2 tools) + client | `src/steb/mcp_server`, `src/steb/mcp_client` | todo |
 | R3 | LangChain / LangGraph | `src/steb/agent` | todo |
 | R4 | Benchmarking: retrieval (Recall@k, MRR) + generation, ≥ 50 questions | `eval/` | todo |
 | R5 | Web interface | `src/steb/web` (Streamlit) | todo |
-| R6 | Ingestion pipeline with metadata and updates | `src/steb/ingest`, `src/steb/store` | in progress (personal errors done; external KB and updates todo) |
+| R6 | Ingestion pipeline with metadata and updates | `src/steb/ingest`, `src/steb/store` | in progress (personal errors and external JSON/JSONL updates done) |
 | R7 | Fine-tuning experiment vs baseline | `finetune/` | todo |
 
 ## Setup
@@ -54,7 +54,7 @@ uv run pytest        # run the test suite
 uv run ruff check .
 ```
 
-## Usage (Phase 1)
+## Usage (Phases 1-3)
 
 Run these from the repo root (the database is created at `./data/steb.db`, relative to the folder
 you run steb from):
@@ -64,6 +64,8 @@ uv run steb run -- pytest -x          # run any command; if it fails, the error 
 uv run steb list                      # recent errors: id, count, fixed?, last seen
 uv run steb show 1                    # everything about error #1
 uv run steb fix 1 --note "pinned urllib3" --commit a1b2c3d
+uv run steb ingest data/knowledge.jsonl --source stackoverflow
+uv run steb ingest data/github.json --source github --prune
 ```
 
 The second time the same error happens, `steb run` says so and shows your last fix:
@@ -96,9 +98,9 @@ tests/
 |---|---|---|
 | 0 | Scaffolding, tooling, pitch | done |
 | 1 | Capture CLI, SQLite store, normalization, fingerprinting, secret redaction | done |
-| 2 | Bug zoo + personal memory + eval dataset v1 | next |
-| 3 | External KB ingestion with dedup and incremental updates | todo |
-| 4 | Hybrid retrieval (exact, BM25, dense, RRF, rerank) + retrieval benchmark | todo |
+| 2 | Bug zoo + personal memory + eval dataset v1 | done |
+| 3 | External KB ingestion with dedup and incremental updates | done |
+| 4 | Hybrid retrieval (exact, BM25, dense, RRF, rerank) + retrieval benchmark | next |
 | 5 | LangGraph agent with corrective loop, cited generation, citation verification | todo |
 | 6 | MCP server + demo client | todo |
 | 7 | Generation benchmark | todo |

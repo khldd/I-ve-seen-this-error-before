@@ -14,6 +14,7 @@ The schema version is kept in SQLite's ``user_version`` pragma, so future steb v
 migrate old databases instead of breaking them.
 """
 
+import hashlib
 import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -25,7 +26,7 @@ from steb.ingest.fingerprint import fingerprint, parse_error
 from steb.ingest.normalize import normalize
 from steb.ingest.redact import redact
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _MEMORY = ":memory:"
 
 _SCHEMA_V1 = """
@@ -60,6 +61,27 @@ CREATE TABLE fixes (
 CREATE INDEX idx_fixes_error ON fixes(error_id);
 PRAGMA user_version = 1;
 COMMIT;
+"""
+
+_SCHEMA_V2 = """
+CREATE TABLE knowledge_documents (
+    id INTEGER PRIMARY KEY,
+    source TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    source_url TEXT,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    author TEXT,
+    license TEXT,
+    content_hash TEXT NOT NULL,
+    ingested_at TEXT NOT NULL,
+    updated_at TEXT,
+    deleted_at TEXT,
+    UNIQUE(source, source_id)
+);
+CREATE INDEX idx_knowledge_source ON knowledge_documents(source);
+CREATE INDEX idx_knowledge_hash ON knowledge_documents(content_hash);
+PRAGMA user_version = 2;
 """
 
 # Insert a new bug, or count one more occurrence if its fingerprint already exists.
@@ -164,6 +186,34 @@ class RecordResult:
     occurrence_count: int
 
 
+@dataclass(frozen=True, slots=True)
+class KnowledgeDocument:
+    """One redacted document from an external knowledge source."""
+
+    id: int
+    source: str
+    source_id: str
+    source_url: str | None
+    title: str
+    body: str
+    author: str | None
+    license: str | None
+    content_hash: str
+    ingested_at: str
+    updated_at: str | None
+    deleted_at: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class IngestResult:
+    """Counts from an incremental knowledge-base ingestion."""
+
+    inserted: int
+    updated: int
+    unchanged: int
+    deleted: int
+
+
 def _timestamp(when: datetime | None) -> str:
     """Format a time as a UTC ISO 8601 string, using the current time by default."""
     moment = when if when is not None else datetime.now(UTC)
@@ -215,7 +265,8 @@ class ErrorStore:
             raise DatabaseVersionError(message)
         if version < 1:
             self._conn.executescript(_SCHEMA_V1)
-        # Future migrations go here, e.g. ``if version < 2: ...``.
+        if version < 2:
+            self._conn.executescript(_SCHEMA_V2)
 
     def close(self) -> None:
         """Close the database connection."""
@@ -357,6 +408,112 @@ class ErrorStore:
             (error_id,),
         ).fetchall()
         return [Fix(**dict(row)) for row in rows]
+
+    def ingest_knowledge(
+        self,
+        source: str,
+        documents: list[dict[str, str | None]],
+        *,
+        prune_missing: bool = False,
+    ) -> IngestResult:
+        """Upsert redacted external documents and optionally mark omitted rows deleted."""
+        inserted = updated = unchanged = deleted = 0
+        seen_ids: set[str] = set()
+        now = _timestamp(None)
+
+        with self._conn:
+            for document in documents:
+                source_id = document["source_id"]
+                if not source_id:
+                    raise ValueError("source_id must not be empty")
+                seen_ids.add(source_id)
+                title = redact(str(document.get("title") or ""))
+                body = redact(str(document.get("body") or ""))
+                if not title and not body:
+                    raise ValueError("title and body must not both be empty")
+                title = normalize(title)
+                body = normalize(body)
+                content_hash = hashlib.sha256(
+                    f"{title}\x1f{body}".encode()
+                ).hexdigest()
+                row = self._conn.execute(
+                    "SELECT content_hash, deleted_at FROM knowledge_documents"
+                    " WHERE source = ? AND source_id = ?",
+                    (source, source_id),
+                ).fetchone()
+                if row is None:
+                    cursor = self._conn.execute(
+                        "INSERT INTO knowledge_documents "
+                        "(source, source_id, source_url, title, body, author, license,"
+                        " content_hash, ingested_at, updated_at, deleted_at)"
+                        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL)",
+                        (
+                            source,
+                            source_id,
+                            _redact_optional(document.get("source_url")),
+                            title,
+                            body,
+                            _redact_optional(document.get("author")),
+                            _redact_optional(document.get("license")),
+                            content_hash,
+                            now,
+                            document.get("updated_at"),
+                        ),
+                    )
+                    inserted += int(cursor.rowcount)
+                elif row["deleted_at"] is not None or row["content_hash"] != content_hash:
+                    self._conn.execute(
+                        "UPDATE knowledge_documents SET source_url = ?, title = ?, body = ?,"
+                        " author = ?, license = ?, content_hash = ?, updated_at = ?,"
+                        " deleted_at = NULL WHERE source = ? AND source_id = ?",
+                        (
+                            _redact_optional(document.get("source_url")),
+                            title,
+                            body,
+                            _redact_optional(document.get("author")),
+                            _redact_optional(document.get("license")),
+                            content_hash,
+                            document.get("updated_at"),
+                            source,
+                            source_id,
+                        ),
+                    )
+                    updated += 1
+                else:
+                    unchanged += 1
+
+            if prune_missing:
+                rows = self._conn.execute(
+                    "SELECT source_id FROM knowledge_documents"
+                    " WHERE source = ? AND deleted_at IS NULL",
+                    (source,),
+                ).fetchall()
+                missing = [row["source_id"] for row in rows if row["source_id"] not in seen_ids]
+                if missing:
+                    placeholders = ",".join("?" for _ in missing)
+                    deleted = self._conn.execute(
+                        f"UPDATE knowledge_documents SET deleted_at = ?"
+                        f" WHERE source = ? AND deleted_at IS NULL"
+                        f" AND source_id IN ({placeholders})",
+                        (now, source, *missing),
+                    ).rowcount
+
+        return IngestResult(inserted, updated, unchanged, deleted)
+
+    def list_knowledge(self, source: str | None = None) -> list[KnowledgeDocument]:
+        """List active external knowledge documents, newest ingestion first."""
+        if source is None:
+            rows = self._conn.execute(
+                "SELECT * FROM knowledge_documents WHERE deleted_at IS NULL"
+                " ORDER BY ingested_at DESC, id DESC"
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT * FROM knowledge_documents WHERE deleted_at IS NULL AND source = ?"
+                " ORDER BY ingested_at DESC, id DESC",
+                (source,),
+            ).fetchall()
+        return [KnowledgeDocument(**dict(row)) for row in rows]
 
 
 def _error_from_row(row: sqlite3.Row) -> StoredError:

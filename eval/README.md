@@ -1,12 +1,17 @@
 # eval/
 
-Benchmarks for steb (requirement R4). Planned contents:
+Benchmarks for steb (requirement R4).
 
-- `bug_zoo/` — reproducible small scripts that trigger common real errors, each with a pinned
-  version and a reference fix. Run through `steb run` to build a realistic personal memory.
-- `datasets/` — frozen evaluation datasets (query variants, external pairs, unanswerable set).
-  Tracked in git.
-- `scripts/` — benchmark runners for retrieval (Recall@k, MRR, ablations) and generation
-  (faithfulness, citation precision, fix correctness, abstention, latency).
-- `results/` — results files produced by the scripts, each logged with the git commit hash and
-  config. Tracked in git. **Every number in the report must come from a file here.**
+## Phase 2 contents
+
+- `bug_zoo/` — reproducible Python 3.11+ scripts that trigger common real errors, with reference
+  fixes and variants. Run them through `steb run` to build a realistic personal memory.
+- `datasets/` — frozen v1 data: natural-language questions, bug zoo query variants, and qrels
+  that map each query to its relevant bug.
+- `scripts/` — validation and future benchmark runners.
+- `results/` — results files produced by future benchmark runners. Results must be reproducible
+  and logged with the git commit hash and configuration.
+
+Build the v1 dataset by running the bug zoo and then linking the queries in
+`datasets/bug_zoo_v1.jsonl` to the fingerprint stored by steb. The frozen files are hand-maintained;
+do not overwrite them during a benchmark run.

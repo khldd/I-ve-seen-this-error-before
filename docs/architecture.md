@@ -1,6 +1,6 @@
 # Architecture
 
-> Phases 0 and 1 are documented. Sections marked _TODO_ are filled in as each phase lands.
+> Phases 0 through 2 are documented. Sections marked _TODO_ are filled in as each phase lands.
 
 ## Overview
 
@@ -68,8 +68,9 @@ directory, OS and package versions are not captured yet.
 
 ### Ingestion: redaction, normalization, fingerprinting, dedup (`src/steb/ingest`)
 
-Redaction, normalization and fingerprinting are implemented (Phase 1). Dedup and content hashing for
-external documents are _TODO (Phase 3)._
+Redaction, normalization and fingerprinting are implemented (Phase 1). Phase 3 adds external
+JSON/JSONL ingestion for Stack Overflow and GitHub records, including content hashing, deduplication
+by source plus source id, incremental updates and optional pruning.
 
 Every error goes through the same pipeline, always in this order:
 
@@ -102,6 +103,9 @@ raw text -> redact() -> normalize() -> fingerprint()
 - `fingerprint.py`: `parse_error()` extracts the exception type, message and stack frames from a
   Python traceback (for chained exceptions only the last one counts; other languages fall back to
   type and message). `message_template()` and `fingerprint()` are described in the data model below.
+- `external.py`: loads JSON arrays, objects or JSON Lines files and validates source ids. Accepted
+  metadata fields include `id`/`source_id`, `url`/`source_url`, `title`, `body`/`text`/`answer`,
+  `author`, `license`, and `updated_at`/`updated`.
 
 ### Store and index sync (`src/steb/store`)
 
@@ -117,7 +121,7 @@ _TODO (Phases 3, 4)._
   transaction.
 - Read methods: `get_error`, `find_by_fingerprint`, `list_errors`, `occurrences_for`, `fixes_for`;
   write methods: `record_error`, `add_fix`.
-- The schema version lives in SQLite's `PRAGMA user_version` (currently 1). Opening a database from
+- The schema version lives in SQLite's `PRAGMA user_version` (currently 2). Opening a database from
   a newer steb raises `DatabaseVersionError`; later phases add migrations in `_migrate()`.
 - Timestamps are UTC, ISO 8601, so they sort correctly as text.
 
@@ -130,8 +134,8 @@ and `get_settings()` returns one cached instance. The database lives at `STEB_HO
 
 ### Command line (`src/steb/cli.py`, `src/steb/commands.py`)
 
-Implemented in Phase 1: `steb run`, `steb fix`, `steb list`, `steb show`. `ask` and `ingest` are
-_TODO (Phases 3, 5)._
+Implemented in Phase 1: `steb run`, `steb fix`, `steb list`, `steb show`. Phase 3 adds
+`steb ingest`. `ask` remains TODO (Phase 5).
 
 - `cli.py` (Typer) only parses arguments, opens the store and calls `commands.py`.
 - `commands.py` holds the behavior. Each function takes the store and output streams and returns an
@@ -158,7 +162,7 @@ _TODO (Phase 9)._
 
 ## Data model
 
-### Tables (schema version 1)
+### Tables (schema version 2)
 
 ```
 errors       one row per distinct bug (one fingerprint)
@@ -184,6 +188,16 @@ fixes        what solved a bug
   git_commit TEXT                   commit containing the fix (optional)
   note TEXT                         what was done, redacted
   created_at TEXT                   UTC ISO 8601
+
+knowledge_documents  external Stack Overflow / GitHub records
+  id INTEGER PRIMARY KEY
+  source, source_id TEXT             source and stable source record id
+  source_url TEXT                     citation URL
+  title, body TEXT                    redacted and normalized content
+  author, license TEXT                attribution metadata
+  content_hash TEXT                   SHA-256 of normalized title and body
+  ingested_at, updated_at TEXT        ingestion and source update timestamps
+  deleted_at TEXT                     soft deletion from `--prune`, or NULL
 ```
 
 A fix belongs to a bug, not to one occurrence, so it is found again whenever the bug returns.

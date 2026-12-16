@@ -184,3 +184,26 @@ def test_database_from_a_newer_version_is_refused(tmp_path: Path) -> None:
     connection.close()
     with pytest.raises(DatabaseVersionError):
         ErrorStore(path)
+
+
+def test_schema_v1_database_migrates_to_knowledge_schema(tmp_path: Path) -> None:
+    path = tmp_path / "v1.db"
+    connection = sqlite3.connect(path)
+    connection.execute("PRAGMA user_version = 1")
+    connection.execute(
+        "CREATE TABLE errors ("
+        "id INTEGER PRIMARY KEY, fingerprint TEXT NOT NULL UNIQUE, exc_type TEXT NOT NULL,"
+        " normalized_text TEXT NOT NULL, first_seen TEXT NOT NULL, last_seen TEXT NOT NULL,"
+        " occurrence_count INTEGER NOT NULL DEFAULT 1)"
+    )
+    connection.commit()
+    connection.close()
+
+    with ErrorStore(path) as store:
+        assert store.list_knowledge() == []
+    connection = sqlite3.connect(path)
+    assert connection.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
+    assert connection.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='knowledge_documents'"
+    ).fetchone() is not None
+    connection.close()

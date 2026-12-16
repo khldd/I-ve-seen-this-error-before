@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import TextIO
 
 from steb.capture.runner import CommandNotFoundError, run_and_capture
+from steb.ingest.external import SUPPORTED_SOURCES, load_external_documents
 from steb.ingest.fingerprint import parse_error
 from steb.store.database import ErrorNotFoundError, ErrorStore, Fix, RecordResult, StoredError
 
@@ -136,6 +137,37 @@ def add_fix(
         print(f"steb: {exc}", file=err)
         return EXIT_FAILURE
     print(f"Fix recorded for error #{error_id}.", file=out)
+    return 0
+
+
+def ingest_external(
+    store: ErrorStore,
+    path: Path,
+    source: str,
+    *,
+    prune_missing: bool,
+    out: TextIO,
+    err: TextIO,
+) -> int:
+    """Ingest or incrementally update external knowledge documents."""
+    if source not in SUPPORTED_SOURCES:
+        print(
+            f"steb: unsupported source '{source}' (choose: "
+            f"{', '.join(SUPPORTED_SOURCES)})",
+            file=err,
+        )
+        return EXIT_USAGE
+    try:
+        documents = load_external_documents(path)
+        result = store.ingest_knowledge(source, documents, prune_missing=prune_missing)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"steb: {exc}", file=err)
+        return EXIT_USAGE
+    print(
+        f"Ingested {source}: {result.inserted} inserted, {result.updated} updated, "
+        f"{result.unchanged} unchanged, {result.deleted} deleted.",
+        file=out,
+    )
     return 0
 
 
