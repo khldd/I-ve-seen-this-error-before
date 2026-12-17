@@ -1,0 +1,2029 @@
+{
+  "benchmark": "generation",
+  "dataset": "zoo",
+  "created_at": "2026-12-17T20:46:44+00:00",
+  "git": {
+    "commit": "6379c54e4ea0ee407672dbd6e3142bc228955a96",
+    "dirty": true
+  },
+  "config": {
+    "llm": "extractive",
+    "judge": null,
+    "agent_retrieval_mode": "hybrid_rerank",
+    "relevance_threshold": 0.65,
+    "max_loops": 2,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "n_corpus_docs": 24
+  },
+  "summary": {
+    "n": 50,
+    "n_llm_used": 0,
+    "llm_usage_rate": 0.0,
+    "n_fallback": 0,
+    "fallback_rate": null,
+    "n_llm_errors": 0,
+    "n_answerable": 50,
+    "n_unanswerable": 0,
+    "answer_rate_answerable": 1.0,
+    "abstention_rate_unanswerable": null,
+    "abstention_accuracy": 1.0,
+    "memory_abstention_accuracy": 1.0,
+    "unanswerable_answered_from_kb": null,
+    "citation_precision_memory": 1.0,
+    "citation_recall": 1.0,
+    "fix_f1_mean": 0.9938,
+    "fix_correct_rate": 1.0,
+    "groundedness_mean": 1.0,
+    "unanswerable_citing_memory": null,
+    "latency_s_median": 0.01,
+    "latency_s_mean": 1.498
+  },
+  "per_variant": {
+    "combo": {
+      "n": 10,
+      "abstention_accuracy": 1.0,
+      "citation_recall": 1.0
+    },
+    "lines": {
+      "n": 10,
+      "abstention_accuracy": 1.0,
+      "citation_recall": 1.0
+    },
+    "path": {
+      "n": 10,
+      "abstention_accuracy": 1.0,
+      "citation_recall": 1.0
+    },
+    "rename": {
+      "n": 10,
+      "abstention_accuracy": 1.0,
+      "citation_recall": 1.0
+    },
+    "windows": {
+      "n": 10,
+      "abstention_accuracy": 1.0,
+      "citation_recall": 1.0
+    }
+  },
+  "hand_check_sample": [
+    {
+      "qid": "Q001",
+      "category": "key_index",
+      "variant": "path",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.036,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 17, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 14, in main\n    print(\"timeout:\", get_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 9, in get_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q016",
+      "category": "type_value",
+      "variant": "path",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.017,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 13, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 9, in main\n    port = parse_port(\"80a\")\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 5, in parse_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q031",
+      "category": "import",
+      "variant": "path",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 68.863,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 2, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.93), record #6 (0.48), record #21 (0.44)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q046",
+      "category": "parsing",
+      "variant": "path",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.011,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 14, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 10, in main\n    payload = parse_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 6, in parse_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "qid": "Q001",
+      "category": "key_index",
+      "variant": "path",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.036,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 17, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 14, in main\n    print(\"timeout:\", get_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 9, in get_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q002",
+      "category": "key_index",
+      "variant": "windows",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.015,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 17, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 14, in main\n    print(\"timeout:\", get_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 9, in get_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q003",
+      "category": "key_index",
+      "variant": "lines",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.016,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp67wd3h1t/main.py\", line 54, in <module>\n    main()\n  File \"/tmp/tmp67wd3h1t/main.py\", line 51, in main\n    print(\"timeout:\", get_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp67wd3h1t/main.py\", line 46, in get_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q004",
+      "category": "key_index",
+      "variant": "rename",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.016,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpkoj_m4zu/main.py\", line 17, in <module>\n    main()\n  File \"/tmp/tmpkoj_m4zu/main.py\", line 14, in main\n    print(\"timeout:\", read_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpkoj_m4zu/main.py\", line 9, in read_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q005",
+      "category": "key_index",
+      "variant": "combo",
+      "relevant": [
+        "key_error_config"
+      ],
+      "abstained": false,
+      "cited": [
+        "key_error_config"
+      ],
+      "cited_memory": [
+        "key_error_config"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.014,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: \"The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].\" [#1].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 29, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 26, in main\n    print(\"timeout:\", read_timeout(config))\n                      ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 21, in read_timeout\n    return config[\"timeout\"]\n           ~~~~~~^^^^^^^^^^^\nKeyError: 'timeout'",
+      "reference": "The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",
+      "retrieved_contexts": [
+        "[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 17, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 14, in main\n        print(\"timeout:\", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py\", line 9, in get_timeout\n        return config[\"timeout\"]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: 'timeout'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: KeyError: 'timeout' (fingerprint 124e0a462c90f405)",
+        "exact_match_lookup: 1 exact match(es) -> record #1",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q006",
+      "category": "key_index",
+      "variant": "path",
+      "relevant": [
+        "index_error_empty_results"
+      ],
+      "abstained": false,
+      "cited": [
+        "index_error_empty_results"
+      ],
+      "cited_memory": [
+        "index_error_empty_results"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.014,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: \"search() can return an empty list; check `if results` before taking results[0].\" [#2].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 18, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 15, in main\n    print(best_match(\"gamma\", docs))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 10, in best_match\n    return results[0]\n           ~~~~~~~^^^\nIndexError: list index out of range",
+      "reference": "search() can return an empty list; check `if results` before taking results[0].",
+      "retrieved_contexts": [
+        "[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 18, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 15, in main\n        print(best_match(\"gamma\", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0]."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: IndexError: list index out of range (fingerprint 099a1f8d141ed417)",
+        "exact_match_lookup: 1 exact match(es) -> record #2",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q007",
+      "category": "key_index",
+      "variant": "windows",
+      "relevant": [
+        "index_error_empty_results"
+      ],
+      "abstained": false,
+      "cited": [
+        "index_error_empty_results"
+      ],
+      "cited_memory": [
+        "index_error_empty_results"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.013,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: \"search() can return an empty list; check `if results` before taking results[0].\" [#2].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 18, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 15, in main\n    print(best_match(\"gamma\", docs))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 10, in best_match\n    return results[0]\n           ~~~~~~~^^^\nIndexError: list index out of range",
+      "reference": "search() can return an empty list; check `if results` before taking results[0].",
+      "retrieved_contexts": [
+        "[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 18, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 15, in main\n        print(best_match(\"gamma\", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0]."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: IndexError: list index out of range (fingerprint 099a1f8d141ed417)",
+        "exact_match_lookup: 1 exact match(es) -> record #2",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q008",
+      "category": "key_index",
+      "variant": "lines",
+      "relevant": [
+        "index_error_empty_results"
+      ],
+      "abstained": false,
+      "cited": [
+        "index_error_empty_results"
+      ],
+      "cited_memory": [
+        "index_error_empty_results"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.014,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: \"search() can return an empty list; check `if results` before taking results[0].\" [#2].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpmohr40_h/main.py\", line 55, in <module>\n    main()\n  File \"/tmp/tmpmohr40_h/main.py\", line 52, in main\n    print(best_match(\"gamma\", docs))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpmohr40_h/main.py\", line 47, in best_match\n    return results[0]\n           ~~~~~~~^^^\nIndexError: list index out of range",
+      "reference": "search() can return an empty list; check `if results` before taking results[0].",
+      "retrieved_contexts": [
+        "[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 18, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 15, in main\n        print(best_match(\"gamma\", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0]."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: IndexError: list index out of range (fingerprint 099a1f8d141ed417)",
+        "exact_match_lookup: 1 exact match(es) -> record #2",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q009",
+      "category": "key_index",
+      "variant": "rename",
+      "relevant": [
+        "index_error_empty_results"
+      ],
+      "abstained": false,
+      "cited": [
+        "index_error_empty_results"
+      ],
+      "cited_memory": [
+        "index_error_empty_results"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.012,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: \"search() can return an empty list; check `if results` before taking results[0].\" [#2].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp0oz1vvft/main.py\", line 18, in <module>\n    main()\n  File \"/tmp/tmp0oz1vvft/main.py\", line 15, in main\n    print(top_hit(\"gamma\", docs))\n          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp0oz1vvft/main.py\", line 10, in top_hit\n    return results[0]\n           ~~~~~~~^^^\nIndexError: list index out of range",
+      "reference": "search() can return an empty list; check `if results` before taking results[0].",
+      "retrieved_contexts": [
+        "[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 18, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 15, in main\n        print(best_match(\"gamma\", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0]."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: IndexError: list index out of range (fingerprint 099a1f8d141ed417)",
+        "exact_match_lookup: 1 exact match(es) -> record #2",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q010",
+      "category": "key_index",
+      "variant": "combo",
+      "relevant": [
+        "index_error_empty_results"
+      ],
+      "abstained": false,
+      "cited": [
+        "index_error_empty_results"
+      ],
+      "cited_memory": [
+        "index_error_empty_results"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.014,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: \"search() can return an empty list; check `if results` before taking results[0].\" [#2].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 30, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 27, in main\n    print(top_hit(\"gamma\", docs))\n          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 22, in top_hit\n    return results[0]\n           ~~~~~~~^^^\nIndexError: list index out of range",
+      "reference": "search() can return an empty list; check `if results` before taking results[0].",
+      "retrieved_contexts": [
+        "[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 18, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 15, in main\n        print(best_match(\"gamma\", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py\", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0]."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: IndexError: list index out of range (fingerprint 099a1f8d141ed417)",
+        "exact_match_lookup: 1 exact match(es) -> record #2",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q011",
+      "category": "type_value",
+      "variant": "path",
+      "relevant": [
+        "type_error_concat_int"
+      ],
+      "abstained": false,
+      "cited": [
+        "type_error_concat_int"
+      ],
+      "cited_memory": [
+        "type_error_concat_int"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.018,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: TypeError: can only concatenate str (not \"int\") to str, seen once, last on 2026-12-17 [#3]. You fixed it on 2026-12-17 with note: \"Cannot add an int to a str: wrap the number in str() or use an f-string.\" [#3].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 12, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 9, in main\n    print(describe(\"ana\", 3))\n          ^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 5, in describe\n    return \"User \" + name + \" has \" + count + \" items\"\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+      "reference": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+      "retrieved_contexts": [
+        "[#3] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 12, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 9, in main\n        print(describe(\"ana\", 3))\n              ^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 5, in describe\n        return \"User \" + name + \" has \" + count + \" items\"\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\n    TypeError: can only concatenate str (not \"int\") to str\n  Fix: fixed on 2026-12-17; note: Cannot add an int to a str: wrap the number in str() or use an f-string."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: TypeError: can only concatenate str (not \"int\") to str (fingerprint 6c4493a714bdb48c)",
+        "exact_match_lookup: 1 exact match(es) -> record #3",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q012",
+      "category": "type_value",
+      "variant": "windows",
+      "relevant": [
+        "type_error_concat_int"
+      ],
+      "abstained": false,
+      "cited": [
+        "type_error_concat_int"
+      ],
+      "cited_memory": [
+        "type_error_concat_int"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: TypeError: can only concatenate str (not \"int\") to str, seen once, last on 2026-12-17 [#3]. You fixed it on 2026-12-17 with note: \"Cannot add an int to a str: wrap the number in str() or use an f-string.\" [#3].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 12, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 9, in main\n    print(describe(\"ana\", 3))\n          ^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 5, in describe\n    return \"User \" + name + \" has \" + count + \" items\"\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+      "reference": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+      "retrieved_contexts": [
+        "[#3] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 12, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 9, in main\n        print(describe(\"ana\", 3))\n              ^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 5, in describe\n        return \"User \" + name + \" has \" + count + \" items\"\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\n    TypeError: can only concatenate str (not \"int\") to str\n  Fix: fixed on 2026-12-17; note: Cannot add an int to a str: wrap the number in str() or use an f-string."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: TypeError: can only concatenate str (not \"int\") to str (fingerprint 6c4493a714bdb48c)",
+        "exact_match_lookup: 1 exact match(es) -> record #3",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q013",
+      "category": "type_value",
+      "variant": "lines",
+      "relevant": [
+        "type_error_concat_int"
+      ],
+      "abstained": false,
+      "cited": [
+        "type_error_concat_int"
+      ],
+      "cited_memory": [
+        "type_error_concat_int"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: TypeError: can only concatenate str (not \"int\") to str, seen once, last on 2026-12-17 [#3]. You fixed it on 2026-12-17 with note: \"Cannot add an int to a str: wrap the number in str() or use an f-string.\" [#3].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp0vi0oqkn/main.py\", line 49, in <module>\n    main()\n  File \"/tmp/tmp0vi0oqkn/main.py\", line 46, in main\n    print(describe(\"ana\", 3))\n          ^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp0vi0oqkn/main.py\", line 42, in describe\n    return \"User \" + name + \" has \" + count + \" items\"\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+      "reference": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+      "retrieved_contexts": [
+        "[#3] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 12, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 9, in main\n        print(describe(\"ana\", 3))\n              ^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 5, in describe\n        return \"User \" + name + \" has \" + count + \" items\"\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\n    TypeError: can only concatenate str (not \"int\") to str\n  Fix: fixed on 2026-12-17; note: Cannot add an int to a str: wrap the number in str() or use an f-string."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: TypeError: can only concatenate str (not \"int\") to str (fingerprint 6c4493a714bdb48c)",
+        "exact_match_lookup: 1 exact match(es) -> record #3",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q014",
+      "category": "type_value",
+      "variant": "rename",
+      "relevant": [
+        "type_error_concat_int"
+      ],
+      "abstained": false,
+      "cited": [
+        "type_error_concat_int"
+      ],
+      "cited_memory": [
+        "type_error_concat_int"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: TypeError: can only concatenate str (not \"int\") to str, seen once, last on 2026-12-17 [#3]. You fixed it on 2026-12-17 with note: \"Cannot add an int to a str: wrap the number in str() or use an f-string.\" [#3].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp3v9k07zp/main.py\", line 12, in <module>\n    main()\n  File \"/tmp/tmp3v9k07zp/main.py\", line 9, in main\n    print(summarize(\"ana\", 3))\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp3v9k07zp/main.py\", line 5, in summarize\n    return \"User \" + name + \" has \" + count + \" items\"\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+      "reference": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+      "retrieved_contexts": [
+        "[#3] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 12, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 9, in main\n        print(describe(\"ana\", 3))\n              ^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 5, in describe\n        return \"User \" + name + \" has \" + count + \" items\"\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\n    TypeError: can only concatenate str (not \"int\") to str\n  Fix: fixed on 2026-12-17; note: Cannot add an int to a str: wrap the number in str() or use an f-string."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: TypeError: can only concatenate str (not \"int\") to str (fingerprint 6c4493a714bdb48c)",
+        "exact_match_lookup: 1 exact match(es) -> record #3",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q015",
+      "category": "type_value",
+      "variant": "combo",
+      "relevant": [
+        "type_error_concat_int"
+      ],
+      "abstained": false,
+      "cited": [
+        "type_error_concat_int"
+      ],
+      "cited_memory": [
+        "type_error_concat_int"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.011,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: TypeError: can only concatenate str (not \"int\") to str, seen once, last on 2026-12-17 [#3]. You fixed it on 2026-12-17 with note: \"Cannot add an int to a str: wrap the number in str() or use an f-string.\" [#3].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 24, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 21, in main\n    print(summarize(\"ana\", 3))\n          ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 17, in summarize\n    return \"User \" + name + \" has \" + count + \" items\"\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\nTypeError: can only concatenate str (not \"int\") to str",
+      "reference": "Cannot add an int to a str: wrap the number in str() or use an f-string.",
+      "retrieved_contexts": [
+        "[#3] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 12, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 9, in main\n        print(describe(\"ana\", 3))\n              ^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpkyeo46yc\\main.py\", line 5, in describe\n        return \"User \" + name + \" has \" + count + \" items\"\n               ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~\n    TypeError: can only concatenate str (not \"int\") to str\n  Fix: fixed on 2026-12-17; note: Cannot add an int to a str: wrap the number in str() or use an f-string."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: TypeError: can only concatenate str (not \"int\") to str (fingerprint 6c4493a714bdb48c)",
+        "exact_match_lookup: 1 exact match(es) -> record #3",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q016",
+      "category": "type_value",
+      "variant": "path",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.017,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 13, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 9, in main\n    port = parse_port(\"80a\")\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 5, in parse_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q017",
+      "category": "type_value",
+      "variant": "windows",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 13, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 9, in main\n    port = parse_port(\"80a\")\n           ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 5, in parse_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q018",
+      "category": "type_value",
+      "variant": "lines",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp2w9d8poe/main.py\", line 50, in <module>\n    main()\n  File \"/tmp/tmp2w9d8poe/main.py\", line 46, in main\n    port = parse_port(\"80a\")\n           ^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp2w9d8poe/main.py\", line 42, in parse_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q019",
+      "category": "type_value",
+      "variant": "rename",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpq_90o75f/main.py\", line 13, in <module>\n    main()\n  File \"/tmp/tmpq_90o75f/main.py\", line 9, in main\n    port = read_port(\"80a\")\n           ^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpq_90o75f/main.py\", line 5, in read_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q020",
+      "category": "type_value",
+      "variant": "combo",
+      "relevant": [
+        "value_error_int_parse"
+      ],
+      "abstained": false,
+      "cited": [
+        "value_error_int_parse"
+      ],
+      "cited_memory": [
+        "value_error_int_parse"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ValueError: invalid literal for int() with base 10: '80a', seen once, last on 2026-12-17 [#4]. You fixed it on 2026-12-17 with note: \"int() was given text with a stray letter; validate with str.isdigit() before converting.\" [#4].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 25, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 21, in main\n    port = read_port(\"80a\")\n           ^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 17, in read_port\n    return int(text)\n           ^^^^^^^^^\nValueError: invalid literal for int() with base 10: '80a'",
+      "reference": "int() was given text with a stray letter; validate with str.isdigit() before converting.",
+      "retrieved_contexts": [
+        "[#4] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 9, in main\n        port = parse_port(\"80a\")\n               ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmplrsqec3m\\main.py\", line 5, in parse_port\n        return int(text)\n               ^^^^^^^^^\n    ValueError: invalid literal for int() with base 10: '80a'\n  Fix: fixed on 2026-12-17; note: int() was given text with a stray letter; validate with str.isdigit() before converting."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ValueError: invalid literal for int() with base 10: '80a' (fingerprint d5bb3f068825e094)",
+        "exact_match_lookup: 1 exact match(es) -> record #4",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q021",
+      "category": "attribute_none",
+      "variant": "path",
+      "relevant": [
+        "attribute_error_none_match"
+      ],
+      "abstained": false,
+      "cited": [
+        "attribute_error_none_match"
+      ],
+      "cited_memory": [
+        "attribute_error_none_match"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: AttributeError: 'NoneType' object has no attribute 'group', seen once, last on 2026-12-17 [#5]. You fixed it on 2026-12-17 with note: \"re.search() returns None when nothing matches; guard with `if match` before match.group().\" [#5].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 14, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 11, in main\n    print(extract_version(\"release candidate\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 7, in extract_version\n    return match.group(1)\n           ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'",
+      "reference": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+      "retrieved_contexts": [
+        "[#5] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 14, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 11, in main\n        print(extract_version(\"release candidate\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 7, in extract_version\n        return match.group(1)\n               ^^^^^^^^^^^\n    AttributeError: 'NoneType' object has no attribute 'group'\n  Fix: fixed on 2026-12-17; note: re.search() returns None when nothing matches; guard with `if match` before match.group()."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: AttributeError: 'NoneType' object has no attribute 'group' (fingerprint 88447f180e264841)",
+        "exact_match_lookup: 1 exact match(es) -> record #5",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q022",
+      "category": "attribute_none",
+      "variant": "windows",
+      "relevant": [
+        "attribute_error_none_match"
+      ],
+      "abstained": false,
+      "cited": [
+        "attribute_error_none_match"
+      ],
+      "cited_memory": [
+        "attribute_error_none_match"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: AttributeError: 'NoneType' object has no attribute 'group', seen once, last on 2026-12-17 [#5]. You fixed it on 2026-12-17 with note: \"re.search() returns None when nothing matches; guard with `if match` before match.group().\" [#5].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 14, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 11, in main\n    print(extract_version(\"release candidate\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 7, in extract_version\n    return match.group(1)\n           ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'",
+      "reference": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+      "retrieved_contexts": [
+        "[#5] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 14, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 11, in main\n        print(extract_version(\"release candidate\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 7, in extract_version\n        return match.group(1)\n               ^^^^^^^^^^^\n    AttributeError: 'NoneType' object has no attribute 'group'\n  Fix: fixed on 2026-12-17; note: re.search() returns None when nothing matches; guard with `if match` before match.group()."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: AttributeError: 'NoneType' object has no attribute 'group' (fingerprint 88447f180e264841)",
+        "exact_match_lookup: 1 exact match(es) -> record #5",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q023",
+      "category": "attribute_none",
+      "variant": "lines",
+      "relevant": [
+        "attribute_error_none_match"
+      ],
+      "abstained": false,
+      "cited": [
+        "attribute_error_none_match"
+      ],
+      "cited_memory": [
+        "attribute_error_none_match"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: AttributeError: 'NoneType' object has no attribute 'group', seen once, last on 2026-12-17 [#5]. You fixed it on 2026-12-17 with note: \"re.search() returns None when nothing matches; guard with `if match` before match.group().\" [#5].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp4_sr4mvn/main.py\", line 51, in <module>\n    main()\n  File \"/tmp/tmp4_sr4mvn/main.py\", line 48, in main\n    print(extract_version(\"release candidate\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp4_sr4mvn/main.py\", line 44, in extract_version\n    return match.group(1)\n           ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'",
+      "reference": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+      "retrieved_contexts": [
+        "[#5] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 14, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 11, in main\n        print(extract_version(\"release candidate\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 7, in extract_version\n        return match.group(1)\n               ^^^^^^^^^^^\n    AttributeError: 'NoneType' object has no attribute 'group'\n  Fix: fixed on 2026-12-17; note: re.search() returns None when nothing matches; guard with `if match` before match.group()."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: AttributeError: 'NoneType' object has no attribute 'group' (fingerprint 88447f180e264841)",
+        "exact_match_lookup: 1 exact match(es) -> record #5",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q024",
+      "category": "attribute_none",
+      "variant": "rename",
+      "relevant": [
+        "attribute_error_none_match"
+      ],
+      "abstained": false,
+      "cited": [
+        "attribute_error_none_match"
+      ],
+      "cited_memory": [
+        "attribute_error_none_match"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: AttributeError: 'NoneType' object has no attribute 'group', seen once, last on 2026-12-17 [#5]. You fixed it on 2026-12-17 with note: \"re.search() returns None when nothing matches; guard with `if match` before match.group().\" [#5].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpsdo1b26z/main.py\", line 14, in <module>\n    main()\n  File \"/tmp/tmpsdo1b26z/main.py\", line 11, in main\n    print(parse_version(\"release candidate\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpsdo1b26z/main.py\", line 7, in parse_version\n    return match.group(1)\n           ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'",
+      "reference": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+      "retrieved_contexts": [
+        "[#5] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 14, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 11, in main\n        print(extract_version(\"release candidate\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 7, in extract_version\n        return match.group(1)\n               ^^^^^^^^^^^\n    AttributeError: 'NoneType' object has no attribute 'group'\n  Fix: fixed on 2026-12-17; note: re.search() returns None when nothing matches; guard with `if match` before match.group()."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: AttributeError: 'NoneType' object has no attribute 'group' (fingerprint 88447f180e264841)",
+        "exact_match_lookup: 1 exact match(es) -> record #5",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q025",
+      "category": "attribute_none",
+      "variant": "combo",
+      "relevant": [
+        "attribute_error_none_match"
+      ],
+      "abstained": false,
+      "cited": [
+        "attribute_error_none_match"
+      ],
+      "cited_memory": [
+        "attribute_error_none_match"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: AttributeError: 'NoneType' object has no attribute 'group', seen once, last on 2026-12-17 [#5]. You fixed it on 2026-12-17 with note: \"re.search() returns None when nothing matches; guard with `if match` before match.group().\" [#5].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 26, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 23, in main\n    print(parse_version(\"release candidate\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 19, in parse_version\n    return match.group(1)\n           ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'group'",
+      "reference": "re.search() returns None when nothing matches; guard with `if match` before match.group().",
+      "retrieved_contexts": [
+        "[#5] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 14, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 11, in main\n        print(extract_version(\"release candidate\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp43c4ixqr\\main.py\", line 7, in extract_version\n        return match.group(1)\n               ^^^^^^^^^^^\n    AttributeError: 'NoneType' object has no attribute 'group'\n  Fix: fixed on 2026-12-17; note: re.search() returns None when nothing matches; guard with `if match` before match.group()."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: AttributeError: 'NoneType' object has no attribute 'group' (fingerprint 88447f180e264841)",
+        "exact_match_lookup: 1 exact match(es) -> record #5",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q026",
+      "category": "import",
+      "variant": "path",
+      "relevant": [
+        "module_not_found_package"
+      ],
+      "abstained": false,
+      "cited": [
+        "module_not_found_package"
+      ],
+      "cited_memory": [
+        "module_not_found_package"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ModuleNotFoundError: No module named 'fastcsvparser', seen once, last on 2026-12-17 [#6]. You fixed it on 2026-12-17 with note: \"fastcsvparser is not installed (and not needed): the stdlib csv module does the job.\" [#6].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 2, in <module>\n    import fastcsvparser\nModuleNotFoundError: No module named 'fastcsvparser'",
+      "reference": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+      "retrieved_contexts": [
+        "[#6] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpqus4y6k0\\main.py\", line 2, in <module>\n        import fastcsvparser\n    ModuleNotFoundError: No module named 'fastcsvparser'\n  Fix: fixed on 2026-12-17; note: fastcsvparser is not installed (and not needed): the stdlib csv module does the job."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ModuleNotFoundError: No module named 'fastcsvparser' (fingerprint 7dece877e646a747)",
+        "exact_match_lookup: 1 exact match(es) -> record #6",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q027",
+      "category": "import",
+      "variant": "windows",
+      "relevant": [
+        "module_not_found_package"
+      ],
+      "abstained": false,
+      "cited": [
+        "module_not_found_package"
+      ],
+      "cited_memory": [
+        "module_not_found_package"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ModuleNotFoundError: No module named 'fastcsvparser', seen once, last on 2026-12-17 [#6]. You fixed it on 2026-12-17 with note: \"fastcsvparser is not installed (and not needed): the stdlib csv module does the job.\" [#6].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 2, in <module>\n    import fastcsvparser\nModuleNotFoundError: No module named 'fastcsvparser'",
+      "reference": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+      "retrieved_contexts": [
+        "[#6] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpqus4y6k0\\main.py\", line 2, in <module>\n        import fastcsvparser\n    ModuleNotFoundError: No module named 'fastcsvparser'\n  Fix: fixed on 2026-12-17; note: fastcsvparser is not installed (and not needed): the stdlib csv module does the job."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ModuleNotFoundError: No module named 'fastcsvparser' (fingerprint 7dece877e646a747)",
+        "exact_match_lookup: 1 exact match(es) -> record #6",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q028",
+      "category": "import",
+      "variant": "lines",
+      "relevant": [
+        "module_not_found_package"
+      ],
+      "abstained": false,
+      "cited": [
+        "module_not_found_package"
+      ],
+      "cited_memory": [
+        "module_not_found_package"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.015,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ModuleNotFoundError: No module named 'fastcsvparser', seen once, last on 2026-12-17 [#6]. You fixed it on 2026-12-17 with note: \"fastcsvparser is not installed (and not needed): the stdlib csv module does the job.\" [#6].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp3uth78qt/main.py\", line 39, in <module>\n    import fastcsvparser\nModuleNotFoundError: No module named 'fastcsvparser'",
+      "reference": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+      "retrieved_contexts": [
+        "[#6] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpqus4y6k0\\main.py\", line 2, in <module>\n        import fastcsvparser\n    ModuleNotFoundError: No module named 'fastcsvparser'\n  Fix: fixed on 2026-12-17; note: fastcsvparser is not installed (and not needed): the stdlib csv module does the job."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ModuleNotFoundError: No module named 'fastcsvparser' (fingerprint 7dece877e646a747)",
+        "exact_match_lookup: 1 exact match(es) -> record #6",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q029",
+      "category": "import",
+      "variant": "rename",
+      "relevant": [
+        "module_not_found_package"
+      ],
+      "abstained": false,
+      "cited": [
+        "module_not_found_package"
+      ],
+      "cited_memory": [
+        "module_not_found_package"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ModuleNotFoundError: No module named 'fastcsvparser', seen once, last on 2026-12-17 [#6]. You fixed it on 2026-12-17 with note: \"fastcsvparser is not installed (and not needed): the stdlib csv module does the job.\" [#6].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp5c00gomo/main.py\", line 2, in <module>\n    import fastcsvparser\nModuleNotFoundError: No module named 'fastcsvparser'",
+      "reference": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+      "retrieved_contexts": [
+        "[#6] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpqus4y6k0\\main.py\", line 2, in <module>\n        import fastcsvparser\n    ModuleNotFoundError: No module named 'fastcsvparser'\n  Fix: fixed on 2026-12-17; note: fastcsvparser is not installed (and not needed): the stdlib csv module does the job."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ModuleNotFoundError: No module named 'fastcsvparser' (fingerprint 7dece877e646a747)",
+        "exact_match_lookup: 1 exact match(es) -> record #6",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q030",
+      "category": "import",
+      "variant": "combo",
+      "relevant": [
+        "module_not_found_package"
+      ],
+      "abstained": false,
+      "cited": [
+        "module_not_found_package"
+      ],
+      "cited_memory": [
+        "module_not_found_package"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ModuleNotFoundError: No module named 'fastcsvparser', seen once, last on 2026-12-17 [#6]. You fixed it on 2026-12-17 with note: \"fastcsvparser is not installed (and not needed): the stdlib csv module does the job.\" [#6].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 14, in <module>\n    import fastcsvparser\nModuleNotFoundError: No module named 'fastcsvparser'",
+      "reference": "fastcsvparser is not installed (and not needed): the stdlib csv module does the job.",
+      "retrieved_contexts": [
+        "[#6] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpqus4y6k0\\main.py\", line 2, in <module>\n        import fastcsvparser\n    ModuleNotFoundError: No module named 'fastcsvparser'\n  Fix: fixed on 2026-12-17; note: fastcsvparser is not installed (and not needed): the stdlib csv module does the job."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ModuleNotFoundError: No module named 'fastcsvparser' (fingerprint 7dece877e646a747)",
+        "exact_match_lookup: 1 exact match(es) -> record #6",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q031",
+      "category": "import",
+      "variant": "path",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 68.863,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 2, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.93), record #6 (0.48), record #21 (0.44)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q032",
+      "category": "import",
+      "variant": "windows",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 1.375,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 2, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.93), record #6 (0.48), record #21 (0.44)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q033",
+      "category": "import",
+      "variant": "lines",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 1.39,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpdku61692/main.py\", line 39, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.93), record #6 (0.48), record #21 (0.44)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q034",
+      "category": "import",
+      "variant": "rename",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 1.365,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmphmn100dj/main.py\", line 2, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.93), record #6 (0.48), record #21 (0.44)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q035",
+      "category": "import",
+      "variant": "combo",
+      "relevant": [
+        "import_error_moved_name"
+      ],
+      "abstained": false,
+      "cited": [
+        "import_error_moved_name"
+      ],
+      "cited_memory": [
+        "import_error_moved_name"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 1.402,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py), seen once, last on 2026-12-17 [#7]. You fixed it on 2026-12-17 with note: \"urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.\" [#7].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 14, in <module>\n    from urllib import urlencode\nImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py)",
+      "reference": "urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode.",
+      "retrieved_contexts": [
+        "[#7] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpci91x0dk\\main.py\", line 2, in <module>\n        from urllib import urlencode\n    ImportError: cannot import name 'urlencode' from 'urllib' (C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\urllib\\__init__.py)\n  Fix: fixed on 2026-12-17; note: urlencode moved to urllib.parse in Python 3: from urllib.parse import urlencode."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: ImportError: cannot import name 'urlencode' from 'urllib' (/usr/lib/python3.12/urllib/__init__.py) (fingerprint 586c462ee75a609e)",
+        "exact_match_lookup: 0 exact match(es)",
+        "hybrid_retrieve[0]: record #7 (0.92), record #6 (0.48), record #21 (0.42)",
+        "grade_relevance: strong (threshold 0.65)",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q036",
+      "category": "file_path",
+      "variant": "path",
+      "relevant": [
+        "file_not_found_relative"
+      ],
+      "abstained": false,
+      "cited": [
+        "file_not_found_relative"
+      ],
+      "cited_memory": [
+        "file_not_found_relative"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini', seen once, last on 2026-12-17 [#8]. You fixed it on 2026-12-17 with note: \"The relative path depends on the working directory; resolve it from __file__ or handle the missing file.\" [#8].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 13, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 10, in main\n    print(read_settings(\"config/settings.ini\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 5, in read_settings\n    with open(path) as handle:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'",
+      "reference": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+      "retrieved_contexts": [
+        "[#8] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 10, in main\n        print(read_settings(\"config/settings.ini\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 5, in read_settings\n        with open(path) as handle:\n             ^^^^^^^^^^\n    FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'\n  Fix: fixed on 2026-12-17; note: The relative path depends on the working directory; resolve it from __file__ or handle the missing file."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini' (fingerprint 022618a9b197cfda)",
+        "exact_match_lookup: 1 exact match(es) -> record #8",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q037",
+      "category": "file_path",
+      "variant": "windows",
+      "relevant": [
+        "file_not_found_relative"
+      ],
+      "abstained": false,
+      "cited": [
+        "file_not_found_relative"
+      ],
+      "cited_memory": [
+        "file_not_found_relative"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini', seen once, last on 2026-12-17 [#8]. You fixed it on 2026-12-17 with note: \"The relative path depends on the working directory; resolve it from __file__ or handle the missing file.\" [#8].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 13, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 10, in main\n    print(read_settings(\"config/settings.ini\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 5, in read_settings\n    with open(path) as handle:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'",
+      "reference": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+      "retrieved_contexts": [
+        "[#8] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 10, in main\n        print(read_settings(\"config/settings.ini\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 5, in read_settings\n        with open(path) as handle:\n             ^^^^^^^^^^\n    FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'\n  Fix: fixed on 2026-12-17; note: The relative path depends on the working directory; resolve it from __file__ or handle the missing file."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini' (fingerprint 022618a9b197cfda)",
+        "exact_match_lookup: 1 exact match(es) -> record #8",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q038",
+      "category": "file_path",
+      "variant": "lines",
+      "relevant": [
+        "file_not_found_relative"
+      ],
+      "abstained": false,
+      "cited": [
+        "file_not_found_relative"
+      ],
+      "cited_memory": [
+        "file_not_found_relative"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.008,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini', seen once, last on 2026-12-17 [#8]. You fixed it on 2026-12-17 with note: \"The relative path depends on the working directory; resolve it from __file__ or handle the missing file.\" [#8].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmparbkf62b/main.py\", line 50, in <module>\n    main()\n  File \"/tmp/tmparbkf62b/main.py\", line 47, in main\n    print(read_settings(\"config/settings.ini\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmparbkf62b/main.py\", line 42, in read_settings\n    with open(path) as handle:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'",
+      "reference": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+      "retrieved_contexts": [
+        "[#8] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 10, in main\n        print(read_settings(\"config/settings.ini\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 5, in read_settings\n        with open(path) as handle:\n             ^^^^^^^^^^\n    FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'\n  Fix: fixed on 2026-12-17; note: The relative path depends on the working directory; resolve it from __file__ or handle the missing file."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini' (fingerprint 022618a9b197cfda)",
+        "exact_match_lookup: 1 exact match(es) -> record #8",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q039",
+      "category": "file_path",
+      "variant": "rename",
+      "relevant": [
+        "file_not_found_relative"
+      ],
+      "abstained": false,
+      "cited": [
+        "file_not_found_relative"
+      ],
+      "cited_memory": [
+        "file_not_found_relative"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.008,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini', seen once, last on 2026-12-17 [#8]. You fixed it on 2026-12-17 with note: \"The relative path depends on the working directory; resolve it from __file__ or handle the missing file.\" [#8].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp20v7r66c/main.py\", line 13, in <module>\n    main()\n  File \"/tmp/tmp20v7r66c/main.py\", line 10, in main\n    print(load_settings(\"config/settings.ini\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp20v7r66c/main.py\", line 5, in load_settings\n    with open(path) as handle:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'",
+      "reference": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+      "retrieved_contexts": [
+        "[#8] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 10, in main\n        print(read_settings(\"config/settings.ini\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 5, in read_settings\n        with open(path) as handle:\n             ^^^^^^^^^^\n    FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'\n  Fix: fixed on 2026-12-17; note: The relative path depends on the working directory; resolve it from __file__ or handle the missing file."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini' (fingerprint 022618a9b197cfda)",
+        "exact_match_lookup: 1 exact match(es) -> record #8",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q040",
+      "category": "file_path",
+      "variant": "combo",
+      "relevant": [
+        "file_not_found_relative"
+      ],
+      "abstained": false,
+      "cited": [
+        "file_not_found_relative"
+      ],
+      "cited_memory": [
+        "file_not_found_relative"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.008,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini', seen once, last on 2026-12-17 [#8]. You fixed it on 2026-12-17 with note: \"The relative path depends on the working directory; resolve it from __file__ or handle the missing file.\" [#8].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 25, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 22, in main\n    print(load_settings(\"config/settings.ini\"))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 17, in load_settings\n    with open(path) as handle:\n         ^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'",
+      "reference": "The relative path depends on the working directory; resolve it from __file__ or handle the missing file.",
+      "retrieved_contexts": [
+        "[#8] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 13, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 10, in main\n        print(read_settings(\"config/settings.ini\"))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpiaxhja2t\\main.py\", line 5, in read_settings\n        with open(path) as handle:\n             ^^^^^^^^^^\n    FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini'\n  Fix: fixed on 2026-12-17; note: The relative path depends on the working directory; resolve it from __file__ or handle the missing file."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: FileNotFoundError: [Errno 2] No such file or directory: 'config/settings.ini' (fingerprint 022618a9b197cfda)",
+        "exact_match_lookup: 1 exact match(es) -> record #8",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q041",
+      "category": "encoding",
+      "variant": "path",
+      "relevant": [
+        "unicode_decode_utf16"
+      ],
+      "abstained": false,
+      "cited": [
+        "unicode_decode_utf16"
+      ],
+      "cited_memory": [
+        "unicode_decode_utf16"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte, seen once, last on 2026-12-17 [#9]. You fixed it on 2026-12-17 with note: \"The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.\" [#9].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 19, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 16, in main\n    print(read_sample(path))\n          ^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 10, in read_sample\n    return path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"<frozen codecs>\", line 322, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "reference": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+      "retrieved_contexts": [
+        "[#9] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 19, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 16, in main\n        print(read_sample(path))\n              ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 10, in read_sample\n        return path.read_text(encoding=\"utf-8\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 1028, in read_text\n        return f.read()\n               ^^^^^^^^\n      File \"<frozen codecs>\", line 322, in decode\n    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n  Fix: fixed on 2026-12-17; note: The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte (fingerprint 2404229d67ba0c4d)",
+        "exact_match_lookup: 1 exact match(es) -> record #9",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q042",
+      "category": "encoding",
+      "variant": "windows",
+      "relevant": [
+        "unicode_decode_utf16"
+      ],
+      "abstained": false,
+      "cited": [
+        "unicode_decode_utf16"
+      ],
+      "cited_memory": [
+        "unicode_decode_utf16"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte, seen once, last on 2026-12-17 [#9]. You fixed it on 2026-12-17 with note: \"The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.\" [#9].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 19, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 16, in main\n    print(read_sample(path))\n          ^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 10, in read_sample\n    return path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"<frozen codecs>\", line 322, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "reference": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+      "retrieved_contexts": [
+        "[#9] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 19, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 16, in main\n        print(read_sample(path))\n              ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 10, in read_sample\n        return path.read_text(encoding=\"utf-8\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 1028, in read_text\n        return f.read()\n               ^^^^^^^^\n      File \"<frozen codecs>\", line 322, in decode\n    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n  Fix: fixed on 2026-12-17; note: The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte (fingerprint 2404229d67ba0c4d)",
+        "exact_match_lookup: 1 exact match(es) -> record #9",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q043",
+      "category": "encoding",
+      "variant": "lines",
+      "relevant": [
+        "unicode_decode_utf16"
+      ],
+      "abstained": false,
+      "cited": [
+        "unicode_decode_utf16"
+      ],
+      "cited_memory": [
+        "unicode_decode_utf16"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte, seen once, last on 2026-12-17 [#9]. You fixed it on 2026-12-17 with note: \"The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.\" [#9].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp_7bxrl3y/main.py\", line 56, in <module>\n    main()\n  File \"/tmp/tmp_7bxrl3y/main.py\", line 53, in main\n    print(read_sample(path))\n          ^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp_7bxrl3y/main.py\", line 47, in read_sample\n    return path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"<frozen codecs>\", line 322, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "reference": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+      "retrieved_contexts": [
+        "[#9] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 19, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 16, in main\n        print(read_sample(path))\n              ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 10, in read_sample\n        return path.read_text(encoding=\"utf-8\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 1028, in read_text\n        return f.read()\n               ^^^^^^^^\n      File \"<frozen codecs>\", line 322, in decode\n    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n  Fix: fixed on 2026-12-17; note: The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte (fingerprint 2404229d67ba0c4d)",
+        "exact_match_lookup: 1 exact match(es) -> record #9",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q044",
+      "category": "encoding",
+      "variant": "rename",
+      "relevant": [
+        "unicode_decode_utf16"
+      ],
+      "abstained": false,
+      "cited": [
+        "unicode_decode_utf16"
+      ],
+      "cited_memory": [
+        "unicode_decode_utf16"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte, seen once, last on 2026-12-17 [#9]. You fixed it on 2026-12-17 with note: \"The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.\" [#9].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmp7t9jgjwb/main.py\", line 19, in <module>\n    main()\n  File \"/tmp/tmp7t9jgjwb/main.py\", line 16, in main\n    print(load_sample(path))\n          ^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmp7t9jgjwb/main.py\", line 10, in load_sample\n    return path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"<frozen codecs>\", line 322, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "reference": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+      "retrieved_contexts": [
+        "[#9] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 19, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 16, in main\n        print(read_sample(path))\n              ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 10, in read_sample\n        return path.read_text(encoding=\"utf-8\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 1028, in read_text\n        return f.read()\n               ^^^^^^^^\n      File \"<frozen codecs>\", line 322, in decode\n    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n  Fix: fixed on 2026-12-17; note: The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte (fingerprint 2404229d67ba0c4d)",
+        "exact_match_lookup: 1 exact match(es) -> record #9",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q045",
+      "category": "encoding",
+      "variant": "combo",
+      "relevant": [
+        "unicode_decode_utf16"
+      ],
+      "abstained": false,
+      "cited": [
+        "unicode_decode_utf16"
+      ],
+      "cited_memory": [
+        "unicode_decode_utf16"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 1.0,
+      "groundedness": 1.0,
+      "latency_s": 0.009,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte, seen once, last on 2026-12-17 [#9]. You fixed it on 2026-12-17 with note: \"The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.\" [#9].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 31, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 28, in main\n    print(load_sample(path))\n          ^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 22, in load_sample\n    return path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1030, in read_text\n    return f.read()\n           ^^^^^^^^\n  File \"<frozen codecs>\", line 322, in decode\nUnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "reference": "The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8.",
+      "retrieved_contexts": [
+        "[#9] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 19, in <module>\n        main()\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 16, in main\n        print(read_sample(path))\n              ^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpnclzi86f\\main.py\", line 10, in read_sample\n        return path.read_text(encoding=\"utf-8\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\pathlib.py\", line 1028, in read_text\n        return f.read()\n               ^^^^^^^^\n      File \"<frozen codecs>\", line 322, in decode\n    UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n  Fix: fixed on 2026-12-17; note: The file was written as UTF-16; read it with encoding='utf-16' instead of utf-8."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte (fingerprint 2404229d67ba0c4d)",
+        "exact_match_lookup: 1 exact match(es) -> record #9",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 2/2 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q046",
+      "category": "parsing",
+      "variant": "path",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.011,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"/home/maria/work/billing/main.py\", line 14, in <module>\n    main()\n  File \"/home/maria/work/billing/main.py\", line 10, in main\n    payload = parse_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/maria/work/billing/main.py\", line 6, in parse_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q047",
+      "category": "parsing",
+      "variant": "windows",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.011,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 14, in <module>\n    main()\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 10, in main\n    payload = parse_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Omar\\code\\app\\main.py\", line 6, in parse_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q048",
+      "category": "parsing",
+      "variant": "lines",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpw0lw03ao/main.py\", line 51, in <module>\n    main()\n  File \"/tmp/tmpw0lw03ao/main.py\", line 47, in main\n    payload = parse_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpw0lw03ao/main.py\", line 43, in parse_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q049",
+      "category": "parsing",
+      "variant": "rename",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.01,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"/tmp/tmpgjgrxxzu/main.py\", line 14, in <module>\n    main()\n  File \"/tmp/tmpgjgrxxzu/main.py\", line 10, in main\n    payload = decode_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/tmpgjgrxxzu/main.py\", line 6, in decode_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    },
+    {
+      "qid": "Q050",
+      "category": "parsing",
+      "variant": "combo",
+      "relevant": [
+        "json_decode_single_quotes"
+      ],
+      "abstained": false,
+      "cited": [
+        "json_decode_single_quotes"
+      ],
+      "cited_memory": [
+        "json_decode_single_quotes"
+      ],
+      "cited_kb": 0,
+      "fix_f1": 0.9375,
+      "groundedness": 1.0,
+      "latency_s": 0.011,
+      "iterations": 0,
+      "answer": "You hit this error before in project bug-zoo: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1), seen once, last on 2026-12-17 [#10]. You fixed it on 2026-12-17 with note: \"JSON needs double quotes; the payload used single quotes. [#10] Fix the producer or use ast.literal_eval.\" [#10].",
+      "query": "Traceback (most recent call last):\n  File \"/Users/sam/dev/tools/app.py\", line 26, in <module>\n    main()\n  File \"/Users/sam/dev/tools/app.py\", line 22, in main\n    payload = decode_payload(\"{'name': 'steb', 'version': 1}\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sam/dev/tools/app.py\", line 18, in decode_payload\n    return json.loads(text)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 337, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/json/decoder.py\", line 353, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "reference": "JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval.",
+      "retrieved_contexts": [
+        "[#10] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    File \"C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmp78g10yz2\\main.py\", line 6, in parse_payload\n        return json.loads(text)\n               ^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\__init__.py\", line 346, in loads\n        return _default_decoder.decode(s)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 338, in decode\n        obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n      File \"C:\\Users\\<USER>\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\json\\decoder.py\", line 354, in raw_decode\n        obj, end = self.scan_once(s, idx)\n                   ^^^^^^^^^^^^^^^^^^^^^^\n    json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n  Fix: fixed on 2026-12-17; note: JSON needs double quotes; the payload used single quotes. Fix the producer or use ast.literal_eval."
+      ],
+      "llm_used": false,
+      "llm": "extractive",
+      "fallback": false,
+      "llm_error": null,
+      "trace": [
+        "parse_error: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (ch (fingerprint 4bd1d890694be3bc)",
+        "exact_match_lookup: 1 exact match(es) -> record #10",
+        "generate_with_citations: extractive answer",
+        "verify_citations: 3/3 claims supported, 0 dropped, 0 invalid id(s)"
+      ]
+    }
+  ]
+}
