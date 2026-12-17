@@ -1,7 +1,6 @@
-"""LangGraph agent that answers "have I seen this error before?" with citations.
+"""The LangGraph agent: corrective RAG with cited, verified answers and honest abstention.
 
-Planned responsibility (Phase 5): graph state, nodes, prompts and the ``StateGraph`` implementing
-parse -> normalize/fingerprint -> exact match -> hybrid retrieve -> grade relevance -> corrective
-loop (query rewrite / external search, bounded) -> cited generation -> citation verification ->
-answer or honest abstention.
+:class:`steb.agent.graph.StebAgent` builds the ``StateGraph``; tools are reached through a
+backend (:mod:`~steb.agent.backend`), in-process or through the steb MCP server;
+:mod:`~steb.agent.citations` verifies every cited claim.
 """
