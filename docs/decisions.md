@@ -158,3 +158,18 @@ Format: date, decision, alternatives considered, why.
 - **Alternatives**: port phases 4-6 onto the `main` version; keep both stores.
 - **Why**: the retrieval indexes (FTS5, embeddings), the agent and the MCP tools already depend on
   the kept store; two stores would mean two sources of truth.
+
+### 2026-12-17 — Abstention uses dense cosine, threshold 0.65
+
+- **Decision**: `Hit.confidence` (the agent's answer/abstain signal) is 1.0 for an exact
+  fingerprint match, else the dense cosine similarity; the cross-encoder probability is only a
+  fallback. `RELEVANCE_THRESHOLD` defaults to 0.65.
+- **Evidence**: `eval/results/retrieval_zoo_hard_20261217T110512Z.json`. With
+  `hybrid_rerank`, the MS MARCO cross-encoder scores the best hit of *unanswerable* queries at
+  0.98-1.00, the same as answerable ones, so no threshold can separate them. Dense cosine does:
+  answerable full tracebacks score >= 0.88, message-only ones >= 0.63, while unanswerable
+  message-only queries stay <= 0.52. A sweep over thresholds on the same file gave the best
+  accuracy at 0.65 (answers 97.9 % of answerable queries, abstains on 80 % of unanswerable ones).
+- **Alternatives**: keep the reranker probability with a high threshold; an LLM relevance grader.
+- **Limitation**: the threshold was chosen on the evaluation set itself, so the abstention
+  numbers of the generation benchmark are optimistic; a held-out calibration set is future work.

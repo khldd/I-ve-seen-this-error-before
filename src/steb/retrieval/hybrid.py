@@ -98,13 +98,20 @@ class Hit:
 
     @property
     def confidence(self) -> float:
-        """Calibrated-ish relevance in ``[0, 1]`` used for the agent's strong/weak decision."""
+        """Relevance in ``[0, 1]`` used for the agent's strong/weak (answer/abstain) decision.
+
+        An exact fingerprint match is certain. Otherwise the dense cosine similarity is used:
+        on the bug zoo it separates errors that are in the memory from errors that are not
+        (``eval/results/retrieval_zoo_hard_*.json``), while the MS MARCO cross-encoder gives
+        ~0.99 to almost any traceback pair and is only useful for ranking. The reranker
+        probability is a fallback when no dense score exists.
+        """
         if self.exact:
             return 1.0
-        if self.rerank_score is not None:
-            return self.rerank_score
         if self.dense_score is not None:
             return max(0.0, min(1.0, self.dense_score))
+        if self.rerank_score is not None:
+            return self.rerank_score
         return 0.0
 
 

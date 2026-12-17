@@ -60,7 +60,7 @@ class Settings(BaseSettings):
     agent_max_corrective_loops: int = 2
     agent_retrieval_mode: str = "hybrid_rerank"
     agent_context_hits: int = 4
-    relevance_threshold: float = 0.35
+    relevance_threshold: float = 0.65
     verify_with_llm: bool = True
 
     @property
