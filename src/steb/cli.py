@@ -7,6 +7,8 @@ The ``steb`` entry point:
 * ``steb fix <id>`` links a fix (commit + diff, note, URL) to a record.
 * ``steb list`` / ``steb show <id>`` / ``steb rm <id>`` browse and manage the memory.
 * ``steb search <error>`` runs hybrid retrieval; ``steb index`` updates the embeddings.
+* ``steb ingest <file> --source stackoverflow`` loads external knowledge (incremental, with
+  ``--prune`` to delete documents no longer in the file).
 * ``steb ask <error>`` runs the LangGraph agent for a cited answer (``--via-mcp`` routes its tool
   calls through the steb MCP server).
 
@@ -16,6 +18,7 @@ Error text arguments accept ``-`` to read from stdin (``python app.py 2>&1 | ste
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -294,6 +297,36 @@ def index() -> None:
     with open_store() as store:
         n = build_retriever(store).sync()
     typer.echo(f"embedded {n} record(s)")
+
+
+@app.command()
+def ingest(
+    path: Annotated[Path, typer.Argument(help="JSON or JSON Lines knowledge file.")],
+    source: Annotated[
+        str, typer.Option("--source", "-s", help="stackoverflow or github")
+    ] = "stackoverflow",
+    prune: Annotated[
+        bool, typer.Option("--prune", help="Delete documents of this source missing from the file.")
+    ] = False,
+    no_index: Annotated[
+        bool, typer.Option("--no-index", help="Skip embedding the new documents.")
+    ] = False,
+) -> None:
+    """Ingest an external knowledge base file (redacted, deduplicated, incremental)."""
+    from steb.ingest.external import ingest_documents, load_external_documents
+
+    try:
+        documents = load_external_documents(path)
+        with open_store() as store:
+            result = ingest_documents(store, source, documents, prune=prune)
+            embedded = 0 if no_index else build_retriever(store).sync()
+    except (FileNotFoundError, ValueError) as exc:
+        typer.echo(f"steb: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    typer.echo(
+        f"{source}: {result.inserted} inserted, {result.updated} updated, "
+        f"{result.unchanged} unchanged, {result.deleted} deleted; embedded {embedded}"
+    )
 
 
 @app.command()

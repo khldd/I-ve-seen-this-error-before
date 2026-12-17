@@ -67,3 +67,19 @@ def test_success_suggests_linking(steb_home: Path, tmp_path: Path) -> None:
 def test_run_unknown_command(steb_home: Path) -> None:
     out = invoke("run", "--", "definitely-not-a-command-xyz")
     assert out.exit_code == 127
+
+
+def test_ingest_command(steb_home: Path, tmp_path: Path) -> None:
+    kb = tmp_path / "kb.jsonl"
+    kb.write_text(
+        '{"id": 1, "title": "KeyError on config", "body": "KeyError: \'timeout\'",'
+        ' "answer": "use config.get"}\n',
+        encoding="utf-8",
+    )
+    r = invoke("ingest", str(kb), "--no-index")
+    assert r.exit_code == 0, r.output
+    assert "1 inserted" in r.output
+    r = invoke("ingest", str(kb), "--no-index")
+    assert "1 unchanged" in r.output
+    assert invoke("ingest", str(kb), "--source", "reddit", "--no-index").exit_code == 2
+    assert invoke("ingest", str(tmp_path / "nope.jsonl")).exit_code == 2
