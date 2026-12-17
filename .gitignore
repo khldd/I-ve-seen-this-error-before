@@ -70,3 +70,6 @@ eval/datasets/zoo_hard/corpus.jsonl
 # Fine-tuning training pairs contain Stack Overflow text (rebuilt by finetune/prepare.py)
 finetune/data/train.jsonl
 eval/datasets/zoo_ft_test/corpus.jsonl
+
+# Written by bug zoo scripts when they run in their own folder
+eval/bug_zoo/cases/*/sample.txt
