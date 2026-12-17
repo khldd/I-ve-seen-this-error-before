@@ -66,3 +66,7 @@ desktop.ini
 
 # Rebuilt locally from data/raw (Stack Overflow content is not committed)
 eval/datasets/zoo_hard/corpus.jsonl
+
+# Fine-tuning training pairs contain Stack Overflow text (rebuilt by finetune/prepare.py)
+finetune/data/train.jsonl
+eval/datasets/zoo_ft_test/corpus.jsonl

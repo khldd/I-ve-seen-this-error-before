@@ -1,0 +1,39 @@
+{
+  "seed": 13,
+  "train_bugs": [
+    "attribute_error_none_match",
+    "import_error_moved_name",
+    "module_not_found_package",
+    "removed_collections_mapping",
+    "removed_inspect_getargspec",
+    "runtime_dict_changed_size",
+    "subprocess_timeout_expired",
+    "syntax_error_unclosed_paren",
+    "type_error_concat_int",
+    "type_error_missing_argument",
+    "type_error_unsupported_operand",
+    "zero_division_empty_list"
+  ],
+  "test_bugs": [
+    "file_not_found_relative",
+    "index_error_empty_results",
+    "json_decode_single_quotes",
+    "key_error_config",
+    "name_error_typo",
+    "recursion_missing_base",
+    "removed_asyncio_coroutine",
+    "unbound_local_counter",
+    "unicode_decode_utf16",
+    "unpack_too_many_values",
+    "value_error_int_parse",
+    "zip_strict_length_mismatch"
+  ],
+  "held_out": [
+    "key_error_environment",
+    "overflow_math_exp",
+    "type_error_none_subscript",
+    "type_error_unhashable_list",
+    "value_error_math_domain",
+    "runtime_generator_stopiteration"
+  ]
+}
