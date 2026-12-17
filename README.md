@@ -133,7 +133,7 @@ results (from those files, see [docs/report.md](docs/report.md)):
 
 | | |
 |---|---|
-| Retrieval, 412 docs / 240 answerable queries | dense (normalized) MRR **0.950**, R@1 0.917; raw text MRR 0.836; exact fingerprint 0.423 |
+| Retrieval, 412 docs / 240 answerable queries | dense (normalized) MRR **0.950**, R@1 0.917; raw text MRR 0.836; exact fingerprint 0.450 |
 | Agent, 300 queries | abstention accuracy **0.910**, citation precision 0.977, fix correctness 0.917 |
 | Fine-tuning | same ranking (MRR 0.948), unanswerable confidence 0.59 → 0.50 (better abstention signal) |
 

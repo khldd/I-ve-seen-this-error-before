@@ -164,7 +164,8 @@ Format: date, decision, alternatives considered, why.
 - **Decision**: `Hit.confidence` (the agent's answer/abstain signal) is 1.0 for an exact
   fingerprint match, else the dense cosine similarity; the cross-encoder probability is only a
   fallback. `RELEVANCE_THRESHOLD` defaults to 0.65.
-- **Evidence**: `eval/results/retrieval_zoo_hard_20261217T110512Z.json`. With
+- **Evidence**: `eval/results/retrieval_zoo_hard_20261217T110512Z.json` (git history; the
+  re-run `retrieval_zoo_hard_20261217T170950Z.json` gives the same dense and reranker scores). With
   `hybrid_rerank`, the MS MARCO cross-encoder scores the best hit of *unanswerable* queries at
   0.98-1.00, the same as answerable ones, so no threshold can separate them. Dense cosine does:
   answerable full tracebacks score >= 0.88, message-only ones >= 0.63, while unanswerable

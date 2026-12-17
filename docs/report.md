@@ -3,6 +3,10 @@
 Every number on this page is copied from a results file in `eval/results/` produced by a script
 and logged with its git commit (named next to each table). Nothing is estimated.
 
+Note: the first retrieval runs (in the git history) had a non-deterministic order between a
+memory record and a Stack Overflow post sharing the same fingerprint, which moved the exact-match
+row between runs. Fixed (own errors first, then by id) and re-run; only the exact row changed.
+
 ## Evaluation data
 
 | Set | What | Size | Built by |
@@ -15,33 +19,34 @@ and logged with its git commit (named next to each table). Nothing is estimated.
 
 ## Retrieval (R4) — Recall@k and MRR
 
-File: `eval/results/retrieval_zoo_hard_20261217T110512Z.json` (commit `913a4c9`; the run's
-dirty flag is set only because the previous run's results file was not committed yet).
+File: `eval/results/retrieval_zoo_hard_20261217T170950Z.json` (commit `3adb70f`; the run's
+dirty flag is set only because the `zoo` results file of the same batch was not committed yet).
+A second independent run gave identical metrics.
 240 answerable queries, 412 documents.
 
 | Configuration | R@1 | R@3 | R@5 | R@10 | MRR | median latency (ms) |
 |---|---|---|---|---|---|---|
-| exact fingerprint | 0.408 | 0.429 | 0.450 | 0.450 | 0.423 | 0.3 |
-| BM25 (normalized) | 0.825 | 0.917 | 0.958 | 1.000 | 0.884 | 1.6 |
-| dense (normalized) | **0.917** | **0.979** | **1.000** | **1.000** | **0.950** | 13.0 |
-| hybrid RRF (normalized) | 0.875 | 0.979 | 0.979 | 1.000 | 0.920 | 13.9 |
-| hybrid + cross-encoder rerank | 0.896 | 0.979 | 1.000 | 1.000 | 0.932 | 1310.6 |
-| BM25 (raw) | 0.825 | 0.917 | 0.958 | 1.000 | 0.884 | 1.7 |
-| dense (raw) | 0.804 | 0.854 | 0.875 | 0.896 | 0.836 | 13.2 |
-| hybrid RRF (raw) | 0.812 | 0.875 | 0.896 | 0.917 | 0.847 | 15.5 |
+| exact fingerprint | 0.450 | 0.450 | 0.450 | 0.450 | 0.450 | 0.5 |
+| BM25 (normalized) | 0.825 | 0.917 | 0.958 | 1.000 | 0.884 | 1.7 |
+| dense (normalized) | **0.917** | **0.979** | **1.000** | **1.000** | **0.950** | 14.9 |
+| hybrid RRF (normalized) | 0.875 | 0.979 | 0.979 | 1.000 | 0.920 | 18.0 |
+| hybrid + cross-encoder rerank | 0.896 | 0.979 | 1.000 | 1.000 | 0.932 | 1432.5 |
+| BM25 (raw) | 0.825 | 0.917 | 0.958 | 1.000 | 0.884 | 1.9 |
+| dense (raw) | 0.804 | 0.854 | 0.875 | 0.896 | 0.836 | 14.7 |
+| hybrid RRF (raw) | 0.812 | 0.875 | 0.896 | 0.917 | 0.847 | 16.6 |
 
 MRR split by query form (computed from the per-query runs in the same file):
 
 | Configuration | full traceback | message-only |
 |---|---|---|
-| exact fingerprint | 0.846 | 0.000 |
+| exact fingerprint | 0.900 | 0.000 |
 | BM25 (normalized) | 0.992 | 0.776 |
 | dense (normalized) | 1.000 | 0.899 |
 | hybrid (normalized) | 1.000 | 0.840 |
 | hybrid + rerank | 1.000 | 0.865 |
 | dense (raw) | 0.992 | 0.681 |
 
-On the small `zoo` set (24 documents, `retrieval_zoo_20261217T105737Z.json`) every method
+On the small `zoo` set (24 documents, `retrieval_zoo_20261217T170119Z.json`) every method
 except exact matching reaches R@1 = 1.000 (exact: 0.900), which is why we built `zoo_hard`.
 
 **Findings.**
@@ -51,7 +56,7 @@ except exact matching reaches R@1 = 1.000 (exact: 0.900), which is why we built 
    embedding. BM25 is insensitive to it (same 0.884) because its tokenizer already drops most of
    that noise.
 2. **The fingerprint is a precise but narrow tool**: it finds the path / Windows / line-number
-   variants (it is designed to), misses renamed functions (user frames are part of it, by design
+   variants (it is designed to; MRR 0.900 on full tracebacks), misses renamed functions (user frames are part of it, by design
    to avoid wrong merges) and can never match a message-only query (no frames). It is the fast
    first step of the agent, not a retriever.
 3. **Dense beats BM25 and even the hybrid** on this set. RRF gives BM25's mistakes on short
