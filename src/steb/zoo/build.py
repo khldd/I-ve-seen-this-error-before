@@ -19,8 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-from steb.capture.service import record_error_text
-from steb.store.models import CaptureContext
+from steb.capture.service import capture_command
 from steb.store.sqlite import Store
 from steb.zoo.catalog import BugCase
 from steb.zoo.variants import ORIGINAL, VARIANTS, make_query
@@ -49,7 +48,10 @@ def original_errors(cases: list[BugCase]) -> dict[str, str]:
 def build_memory(store: Store, cases: list[BugCase]) -> dict[str, int]:
     """Record every in-memory bug and its fix, as a developer who hit and fixed it would.
 
-    Held-out bugs (``in_memory`` false) are skipped.
+    Each buggy script is run from its real location through :func:`capture_command`, the code
+    behind ``steb run``, so running ``steb run -- python eval/bug_zoo/cases/<id>/buggy.py``
+    later is recognized as the same error. The bug's reference fix is then linked as
+    ``steb fix`` would. Held-out bugs (``in_memory`` false) are skipped.
 
     Args:
         store: The store to fill.
@@ -59,26 +61,25 @@ def build_memory(store: Store, cases: list[BugCase]) -> dict[str, int]:
         ``{bug id: record id}``.
 
     Raises:
-        MemoryBuildError: If two bugs were merged into one record (the fingerprint would then
-            be unable to tell them apart).
+        MemoryBuildError: If a bug did not fail, or two bugs were merged into one record (the
+            fingerprint would then be unable to tell them apart).
     """
     record_ids: dict[str, int] = {}
-    for bug_id, text in original_errors(cases).items():
-        case = next(c for c in cases if c.id == bug_id)
-        context = CaptureContext(
-            command=f"python {bug_id}/buggy.py",
-            project=ZOO_PROJECT,
-            language="python",
-            exit_code=1,
-            python_version=sys.version.split()[0],
+    for case in cases:
+        if not case.in_memory:
+            continue
+        outcome = capture_command(
+            [sys.executable, str(case.buggy_path)], store, cwd=str(case.folder), echo=False
         )
-        result, _ = record_error_text(store, text, context)
-        if result.record_id in record_ids.values():
-            message = f"bug {bug_id} was merged into an existing record"
+        if outcome.record is None:
+            message = f"bug {case.id} did not fail, nothing was recorded"
             raise MemoryBuildError(message)
-        record_ids[bug_id] = result.record_id
-        if not store.fixes_for(result.record_id):
-            store.link_fix(result.record_id, note=case.fix_note)
+        if outcome.record.id in record_ids.values():
+            message = f"bug {case.id} was merged into an existing record"
+            raise MemoryBuildError(message)
+        record_ids[case.id] = outcome.record.id
+        if not store.fixes_for(outcome.record.id):
+            store.link_fix(outcome.record.id, note=case.fix_note)
     return record_ids
 
 
