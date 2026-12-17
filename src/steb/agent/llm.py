@@ -22,6 +22,7 @@ DEFAULT_MODELS = {
     "anthropic": "claude-sonnet-5-5",
     "openai": "gpt-4o-mini",
     "ollama": "llama3.1",
+    "gemini": "gemini-2.5-flash",
 }
 
 
@@ -64,6 +65,23 @@ def get_chat_model(settings: Settings) -> Any | None:
                 "install langchain-openai to use LLM_PROVIDER=openai"
             ) from exc
         return ChatOpenAI(model=model, temperature=0)
+    if provider == "gemini":
+        if not os.environ.get("GOOGLE_API_KEY") and not _dotenv_has("GOOGLE_API_KEY"):
+            raise LLMUnavailableError("GOOGLE_API_KEY is not set")
+
+        try:
+            from langchain_google_genai import ChatGoogleGenerativeAI
+        except ImportError as exc:
+            raise LLMUnavailableError(
+                "install langchain-google-genai to use Gemini"
+            ) from exc
+
+        return ChatGoogleGenerativeAI(
+            model=model,
+            temperature=0,
+        )
+
+    
     raise LLMUnavailableError(f"unknown LLM_PROVIDER {settings.llm_provider!r}")
 
 

@@ -1,0 +1,101 @@
+qid,user_input,retrieved_contexts,response,reference,faithfulness,answer_relevancy,llm_context_precision_with_reference,context_recall
+Q001,"Traceback (most recent call last):
+  File ""/home/maria/work/billing/main.py"", line 17, in <module>
+    main()
+  File ""/home/maria/work/billing/main.py"", line 14, in main
+    print(""timeout:"", get_timeout(config))
+                      ^^^^^^^^^^^^^^^^^^^
+  File ""/home/maria/work/billing/main.py"", line 9, in get_timeout
+    return config[""timeout""]
+           ~~~~~~^^^^^^^^^^^
+KeyError: 'timeout'","['[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 17, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 14, in main\n        print(""timeout:"", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 9, in get_timeout\n        return config[""timeout""]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: \'timeout\'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get(\'timeout\', 30) instead of config[\'timeout\'].']","You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: ""The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."" [#1].","The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",1.0,0.7341058361383022,0.9999999999,1.0
+Q002,"Traceback (most recent call last):
+  File ""C:\Users\Omar\code\app\main.py"", line 17, in <module>
+    main()
+  File ""C:\Users\Omar\code\app\main.py"", line 14, in main
+    print(""timeout:"", get_timeout(config))
+                      ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\Omar\code\app\main.py"", line 9, in get_timeout
+    return config[""timeout""]
+           ~~~~~~^^^^^^^^^^^
+KeyError: 'timeout'","['[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 17, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 14, in main\n        print(""timeout:"", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 9, in get_timeout\n        return config[""timeout""]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: \'timeout\'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get(\'timeout\', 30) instead of config[\'timeout\'].']","You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: ""The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."" [#1].","The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",1.0,0.7374049938917533,0.9999999999,1.0
+Q003,"Traceback (most recent call last):
+  File ""/tmp/tmp67wd3h1t/main.py"", line 54, in <module>
+    main()
+  File ""/tmp/tmp67wd3h1t/main.py"", line 51, in main
+    print(""timeout:"", get_timeout(config))
+                      ^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmp67wd3h1t/main.py"", line 46, in get_timeout
+    return config[""timeout""]
+           ~~~~~~^^^^^^^^^^^
+KeyError: 'timeout'","['[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 17, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 14, in main\n        print(""timeout:"", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 9, in get_timeout\n        return config[""timeout""]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: \'timeout\'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get(\'timeout\', 30) instead of config[\'timeout\'].']","You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: ""The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."" [#1].","The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",1.0,0.727616287320054,0.9999999999,1.0
+Q004,"Traceback (most recent call last):
+  File ""/tmp/tmpkoj_m4zu/main.py"", line 17, in <module>
+    main()
+  File ""/tmp/tmpkoj_m4zu/main.py"", line 14, in main
+    print(""timeout:"", read_timeout(config))
+                      ^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmpkoj_m4zu/main.py"", line 9, in read_timeout
+    return config[""timeout""]
+           ~~~~~~^^^^^^^^^^^
+KeyError: 'timeout'","['[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 17, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 14, in main\n        print(""timeout:"", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 9, in get_timeout\n        return config[""timeout""]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: \'timeout\'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get(\'timeout\', 30) instead of config[\'timeout\'].']","You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: ""The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."" [#1].","The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",1.0,0.7300584774043161,0.9999999999,1.0
+Q005,"Traceback (most recent call last):
+  File ""/Users/sam/dev/tools/app.py"", line 29, in <module>
+    main()
+  File ""/Users/sam/dev/tools/app.py"", line 26, in main
+    print(""timeout:"", read_timeout(config))
+                      ^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/sam/dev/tools/app.py"", line 21, in read_timeout
+    return config[""timeout""]
+           ~~~~~~^^^^^^^^^^^
+KeyError: 'timeout'","['[#1] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 17, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 14, in main\n        print(""timeout:"", get_timeout(config))\n                          ^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpu34ejwdb\\main.py"", line 9, in get_timeout\n        return config[""timeout""]\n               ~~~~~~^^^^^^^^^^^\n    KeyError: \'timeout\'\n  Fix: fixed on 2026-12-17; note: The timeout key is optional: read it with config.get(\'timeout\', 30) instead of config[\'timeout\'].']","You hit this error before in project bug-zoo: KeyError: 'timeout', seen once, last on 2026-12-17 [#1]. You fixed it on 2026-12-17 with note: ""The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout']."" [#1].","The timeout key is optional: read it with config.get('timeout', 30) instead of config['timeout'].",1.0,0.7303557837542134,0.9999999999,1.0
+Q006,"Traceback (most recent call last):
+  File ""/home/maria/work/billing/main.py"", line 18, in <module>
+    main()
+  File ""/home/maria/work/billing/main.py"", line 15, in main
+    print(best_match(""gamma"", docs))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/home/maria/work/billing/main.py"", line 10, in best_match
+    return results[0]
+           ~~~~~~~^^^
+IndexError: list index out of range","['[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 18, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 15, in main\n        print(best_match(""gamma"", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0].']","You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: ""search() can return an empty list; check `if results` before taking results[0]."" [#2].",search() can return an empty list; check `if results` before taking results[0].,1.0,0.6168256809299667,0.9999999999,1.0
+Q007,"Traceback (most recent call last):
+  File ""C:\Users\Omar\code\app\main.py"", line 18, in <module>
+    main()
+  File ""C:\Users\Omar\code\app\main.py"", line 15, in main
+    print(best_match(""gamma"", docs))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\Omar\code\app\main.py"", line 10, in best_match
+    return results[0]
+           ~~~~~~~^^^
+IndexError: list index out of range","['[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 18, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 15, in main\n        print(best_match(""gamma"", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0].']","You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: ""search() can return an empty list; check `if results` before taking results[0]."" [#2].",search() can return an empty list; check `if results` before taking results[0].,1.0,0.6341725452266022,0.9999999999,1.0
+Q008,"Traceback (most recent call last):
+  File ""/tmp/tmpmohr40_h/main.py"", line 55, in <module>
+    main()
+  File ""/tmp/tmpmohr40_h/main.py"", line 52, in main
+    print(best_match(""gamma"", docs))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmpmohr40_h/main.py"", line 47, in best_match
+    return results[0]
+           ~~~~~~~^^^
+IndexError: list index out of range","['[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 18, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 15, in main\n        print(best_match(""gamma"", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0].']","You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: ""search() can return an empty list; check `if results` before taking results[0]."" [#2].",search() can return an empty list; check `if results` before taking results[0].,1.0,0.7070266946527863,0.9999999999,1.0
+Q009,"Traceback (most recent call last):
+  File ""/tmp/tmp0oz1vvft/main.py"", line 18, in <module>
+    main()
+  File ""/tmp/tmp0oz1vvft/main.py"", line 15, in main
+    print(top_hit(""gamma"", docs))
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File ""/tmp/tmp0oz1vvft/main.py"", line 10, in top_hit
+    return results[0]
+           ~~~~~~~^^^
+IndexError: list index out of range","['[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 18, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 15, in main\n        print(best_match(""gamma"", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0].']","You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: ""search() can return an empty list; check `if results` before taking results[0]."" [#2].",search() can return an empty list; check `if results` before taking results[0].,1.0,0.7283454652523037,0.9999999999,1.0
+Q010,"Traceback (most recent call last):
+  File ""/Users/sam/dev/tools/app.py"", line 30, in <module>
+    main()
+  File ""/Users/sam/dev/tools/app.py"", line 27, in main
+    print(top_hit(""gamma"", docs))
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File ""/Users/sam/dev/tools/app.py"", line 22, in top_hit
+    return results[0]
+           ~~~~~~~^^^
+IndexError: list index out of range","['[#2] personal memory - project bug-zoo, seen 1x, first 2026-12-17, last 2026-12-17, status resolved\n  Exact fingerprint match with the current error.\n  Error:\n    Traceback (most recent call last):\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 18, in <module>\n        main()\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 15, in main\n        print(best_match(""gamma"", docs))\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\n      File ""C:\\Users\\<USER>\\AppData\\Local\\Temp\\tmpo5har58w\\main.py"", line 10, in best_match\n        return results[0]\n               ~~~~~~~^^^\n    IndexError: list index out of range\n  Fix: fixed on 2026-12-17; note: search() can return an empty list; check `if results` before taking results[0].']","You hit this error before in project bug-zoo: IndexError: list index out of range, seen once, last on 2026-12-17 [#2]. You fixed it on 2026-12-17 with note: ""search() can return an empty list; check `if results` before taking results[0]."" [#2].",search() can return an empty list; check `if results` before taking results[0].,1.0,0.7209117850175137,0.9999999999,1.0
