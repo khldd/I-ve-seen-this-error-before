@@ -1,0 +1,16 @@
+{"qid": "q-001", "relevant": ["s-001"], "category": "key", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 88, in load\n    settings['database_url']\nKeyError: 'database_url'\n"}
+{"qid": "q-002", "relevant": ["s-002"], "category": "attribute", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 12, in main\n    out = out.append(r, ignore_index=True)\n  File \"/home/dev/.venv/lib/python3.12/site-packages/pandas/core/generic.py\", line 6204, in __getattr__\n    return impl()\nAttributeError: 'DataFrame' object has no attribute 'append'\n", "packages": {"pandas": "2.2.3"}}
+{"qid": "q-003", "relevant": ["s-003"], "category": "import", "query": "ModuleNotFoundError: No module named 'yaml'"}
+{"qid": "q-004", "relevant": ["s-004"], "category": "value", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 3, in main\n    run()\nValueError: invalid literal for int() with base 10: '12a'\n"}
+{"qid": "q-005", "relevant": ["s-005"], "category": "index", "query": "Traceback (most recent call last):\n  File \"/srv/x.py\", line 400, in pick\n    run()\nIndexError: list index out of range\n"}
+{"qid": "q-006", "relevant": ["s-006"], "category": "type", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 9, in main\n    run()\nTypeError: can only concatenate str (not \"int\") to str\n"}
+{"qid": "q-007", "relevant": ["s-007"], "category": "file", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 7, in main\n    run()\nFileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\tmp\\\\report 2.csv'\n"}
+{"qid": "q-008", "relevant": ["s-008"], "category": "encoding", "query": "UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 77: character maps to <undefined>"}
+{"qid": "q-009", "relevant": ["s-009"], "category": "json", "query": "Traceback (most recent call last):\n  File \"C:\\Users\\ana\\work\\proj\\job.py\", line 7, in main\n    run()\njson.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)\n"}
+{"qid": "q-010", "relevant": ["s-010"], "category": "shape", "query": "ValueError: operands could not be broadcast together with shapes (10,) (12,)"}
+{"qid": "q-011", "relevant": ["kb-001"], "category": "import", "query": "ModuleNotFoundError: No module named 'requests'"}
+{"qid": "q-012", "relevant": ["kb-002"], "category": "attribute", "query": "AttributeError: module 'numpy' has no attribute 'float'. `np.float` was a deprecated alias"}
+{"qid": "q-013", "relevant": ["s-002"], "category": "attribute", "query": "pandas: 'DataFrame' has no attribute append anymore?"}
+{"qid": "q-014", "relevant": ["s-008"], "category": "encoding", "query": "reading a text file on windows fails with UnicodeDecodeError charmap codec"}
+{"qid": "q-015", "relevant": [], "category": "unanswerable", "query": "PermissionError: [WinError 5] Access is denied: 'C:\\\\Windows\\\\System32\\\\drivers'"}
+{"qid": "q-016", "relevant": [], "category": "unanswerable", "query": "RecursionError: maximum recursion depth exceeded while calling a Python object"}
