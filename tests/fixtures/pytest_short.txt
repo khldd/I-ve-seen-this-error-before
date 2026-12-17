@@ -1,0 +1,21 @@
+============================= test session starts =============================
+collected 1 item
+
+tests/test_calc.py F                                                     [100%]
+
+================================== FAILURES ===================================
+_________________________________ test_divide _________________________________
+
+    def test_divide():
+>       assert divide(1, 0) == 0
+
+tests/test_calc.py:5:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def divide(a, b):
+>       return a / b
+E       ZeroDivisionError: division by zero
+
+calc.py:2: ZeroDivisionError
+=========================== short test summary info ===========================
+FAILED tests/test_calc.py::test_divide - ZeroDivisionError: division by zero

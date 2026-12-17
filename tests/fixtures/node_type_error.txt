@@ -1,0 +1,11 @@
+/Users/bob/web/src/index.js:12
+  console.log(user.profile.name);
+                           ^
+
+TypeError: Cannot read properties of undefined (reading 'name')
+    at render (/Users/bob/web/src/index.js:12:28)
+    at Object.<anonymous> (/Users/bob/web/src/index.js:20:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Object.<anonymous> (/Users/bob/web/node_modules/@acme/runner/lib/run.js:7:3)
+
+Node.js v20.11.1

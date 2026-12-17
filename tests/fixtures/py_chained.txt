@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/alice/proj/app/config.py", line 14, in load
+    return settings["database_url"]
+           ~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'database_url'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/alice/proj/main.py", line 5, in <module>
+    cfg = load()
+  File "/home/alice/proj/app/config.py", line 16, in load
+    raise RuntimeError("missing setting database_url")
+RuntimeError: missing setting database_url

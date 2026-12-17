@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\alice\work\report\build.py", line 42, in <module>
+    df = df.append(row, ignore_index=True)
+         ^^^^^^^^^
+  File "C:\Users\alice\work\report\.venv\Lib\site-packages\pandas\core\generic.py", line 6299, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'append'
