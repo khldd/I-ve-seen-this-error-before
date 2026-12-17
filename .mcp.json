@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "steb": {
+      "command": "uv",
+      "args": ["run", "steb-mcp"]
+    }
+  }
+}
