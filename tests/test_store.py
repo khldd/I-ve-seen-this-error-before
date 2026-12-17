@@ -153,3 +153,22 @@ def test_file_database_persists(tmp_path: Path) -> None:
         s.upsert_error(process(ERR, ctx())[0])
     with Store(path) as s:
         assert s.count() == 1
+
+
+def test_find_by_fingerprint_puts_own_errors_first_and_is_deterministic() -> None:
+    from steb.ingest.pipeline import process
+    from steb.store.models import CaptureContext, Source
+    from steb.store.sqlite import Store
+
+    store = Store(":memory:")
+    text = "ZeroDivisionError: division by zero"
+    ids = []
+    for i in range(3):
+        draft, _ = process(
+            text, None, source=Source.STACKOVERFLOW, project="", external_id=f"so:{i}"
+        )
+        ids.append(store.upsert_error(draft).record_id)
+    draft, _ = process(text, CaptureContext(project="p"))
+    own = store.upsert_error(draft).record_id
+    found = [r.id for r in store.find_by_fingerprint(draft.fingerprint)]
+    assert found == [own, *ids]

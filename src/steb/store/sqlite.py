@@ -607,11 +607,14 @@ class Store:
             **filters: Additional equality filters.
 
         Returns:
-            Matching records, resolved ones first, then most recently seen.
+            Matching records: your own captured errors before knowledge-base documents, then
+            resolved ones first, most recently seen, and by id (a deterministic order: records
+            ingested in the same second used to come back in arbitrary order).
         """
         where, params = _where({**filters, "fingerprint": fingerprint})
         rows = self.conn.execute(
-            f"SELECT * FROM records{where} ORDER BY status = 'resolved' DESC, last_seen DESC",
+            f"SELECT * FROM records{where} ORDER BY source = 'captured' DESC, "
+            "status = 'resolved' DESC, last_seen DESC, id",
             params,
         )
         return [_row_to_record(r) for r in rows]
