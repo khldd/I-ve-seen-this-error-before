@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import json
 import sys
+import threading
 from typing import Any, Protocol
 
 from steb.mcp_server.tools import StebTools
@@ -41,8 +42,10 @@ class ToolBackend(Protocol):
 class InProcessBackend:
     """Call :class:`StebTools` directly (in a worker thread, so the event loop stays free).
 
-    Calls are serialized with a lock: the store's SQLite connection and the dense index cache
-    are shared and not meant for concurrent use.
+    Calls are serialized with a thread lock: the store's SQLite connection and the dense index
+    cache are shared and not meant for concurrent use. A thread lock (not an ``asyncio.Lock``)
+    works across event loops, so the same backend can serve several ``agent.run()`` calls, each
+    with its own loop, and several web sessions at once.
 
     Args:
         tools: The tool context (default: the configured store and retriever).
@@ -53,11 +56,14 @@ class InProcessBackend:
     def __init__(self, tools: StebTools | None = None) -> None:
         """Create the backend."""
         self.tools = tools or StebTools()
-        self._lock = asyncio.Lock()
+        self._lock = threading.Lock()
+
+    def _locked(self, fn: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        with self._lock:
+            return fn(*args, **kwargs)
 
     async def _call(self, fn: Any, *args: Any, **kwargs: Any) -> dict[str, Any]:
-        async with self._lock:
-            return await asyncio.to_thread(fn, *args, **kwargs)
+        return await asyncio.to_thread(self._locked, fn, *args, **kwargs)
 
     async def search_past_errors(self, error_text: str, **kwargs: Any) -> dict[str, Any]:
         """Search the personal memory.

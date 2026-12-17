@@ -235,3 +235,24 @@ def test_in_process_backend_serializes_calls(tools: StebTools) -> None:
 
     a, b = asyncio.run(both())
     assert a["results"] and "results" in b
+
+
+def test_one_agent_answers_several_questions_in_a_row(tmp_path) -> None:
+    """Regression: each run() has its own event loop; the backend lock must not bind to one."""
+    from steb.agent.backend import InProcessBackend
+    from steb.agent.graph import StebAgent
+    from steb.config import Settings
+    from steb.mcp_server.tools import StebTools
+    from steb.retrieval.dense import HashingEmbedder
+    from steb.retrieval.hybrid import Retriever
+    from steb.retrieval.rerank import OverlapReranker
+    from steb.store.sqlite import Store
+
+    store = Store(":memory:")
+    settings = Settings(_env_file=None, llm_provider="fake", agent_retrieval_mode="hybrid")
+    retriever = Retriever(store, HashingEmbedder(), OverlapReranker(), settings=settings)
+    agent = StebAgent(
+        InProcessBackend(StebTools(store, retriever, settings)), settings=settings, use_llm=False
+    )
+    for text in ("KeyError: 'a'", "ValueError: bad value", "TypeError: nope"):
+        assert agent.run(text).abstained
