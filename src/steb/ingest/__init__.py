@@ -1,8 +1,11 @@
-"""Ingestion pipeline: turn raw error text into clean, deduplicated records.
+"""Ingestion pipeline: turn raw error text into clean, deduplicated record drafts.
 
-Planned responsibility (Phases 1 and 3): parsers for captured errors, Stack Overflow Q&A and
-GitHub issues; secret redaction (only redacted text is ever stored or embedded); normalization
-(strip paths, usernames, line numbers, addresses, UUIDs, timestamps, temp names); fingerprinting
-(exception type, message template, user vs library frames); content hashing, deduplication with
-occurrence counts, and incremental update / delete handling.
+``redact -> parse -> normalize -> fingerprint -> content hash`` (:mod:`~steb.ingest.pipeline`):
+
+* :mod:`~steb.ingest.redact` - secret / PII redaction, always first;
+* :mod:`~steb.ingest.parse` - Python, pytest, Node.js and generic error parsers;
+* :mod:`~steb.ingest.normalize` - retrieval text and message templates;
+* :mod:`~steb.ingest.fingerprint` - stable grouping key.
+
+External corpora (Stack Overflow, GitHub issues; Phase 3) reuse the same pipeline.
 """

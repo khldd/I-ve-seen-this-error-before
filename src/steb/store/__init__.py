@@ -1,6 +1,6 @@
-"""Persistence layer: records, metadata, and search indexes kept in sync.
+"""Persistence: the SQLite store is the source of truth for records, occurrences and fixes.
 
-Planned responsibility (Phases 1, 3 and 4): the SQLite store as source of truth for error records,
-fixes and metadata; the BM25 index and the vector index; and the sync logic that keeps all three
-consistent across inserts, updates (e.g. unresolved -> resolved) and deletes.
+:mod:`~steb.store.models` defines the data model; :mod:`~steb.store.sqlite` implements storage
+with deduplication, fix linking, deletes, the FTS5 (BM25) index kept in sync by triggers, and
+the embeddings table used by dense retrieval.
 """
