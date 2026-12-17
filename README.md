@@ -5,9 +5,10 @@ fixed it. When an error shows up again, it answers *"last time you fixed this by
 your past commit, your note, or a Stack Overflow / GitHub source. Coding agents (Claude Code,
 Claude Desktop, VS Code) can query it via MCP.
 
-> Status: capture, store, retrieval, the LangGraph agent and the MCP server work (phases 1, 4,
-> 5, 6). Bug zoo, external knowledge base, benchmarks on real data, fine-tuning and the web UI
-> are in progress. The idea in detail: [docs/pitch.md](docs/pitch.md).
+> Status: **all phases implemented** — capture, store, Stack Overflow knowledge base, hybrid
+> retrieval, LangGraph agent, MCP server, Streamlit UI, retrieval / generation benchmarks and the
+> fine-tuning experiment. Results and limitations: [docs/report.md](docs/report.md). Live demo:
+> [docs/demo.md](docs/demo.md). The idea in detail: [docs/pitch.md](docs/pitch.md).
 
 ## How it works
 
@@ -27,13 +28,13 @@ Claude Desktop, VS Code) can query it via MCP.
 
 | Req | Description | Where | Status |
 |---|---|---|---|
-| R1 | Document management: RAG, metadata, citations, docs | `src/steb/ingest`, `src/steb/store`, `src/steb/agent/citations.py`, `docs/` | in progress |
-| R2 | Tool calling / MCP server (≥ 2 tools) + client | `src/steb/mcp_server` (7 tools), `src/steb/mcp_client` | done |
+| R1 | Document management: RAG, metadata, citations, docs | `src/steb/ingest`, `src/steb/store`, `src/steb/agent/citations.py`, `docs/` | done |
+| R2 | Tool calling / MCP server (≥ 2 tools) + client | `src/steb/mcp_server` (7 tools), `src/steb/mcp_client`, `.mcp.json` | done |
 | R3 | LangChain / LangGraph | `src/steb/agent` (`StateGraph`, tools via `langchain-mcp-adapters`) | done |
-| R4 | Benchmarking: retrieval (Recall@k, MRR) + generation, ≥ 50 questions | `src/steb/retrieval/benchmark.py`, `eval/` | in progress (harness ready, datasets pending) |
-| R5 | Web interface | `src/steb/web` (Streamlit) | todo |
-| R6 | Ingestion pipeline with metadata and updates | `src/steb/ingest`, `src/steb/store` | in progress (captured errors done, external KB pending) |
-| R7 | Fine-tuning experiment vs baseline | `finetune/` | todo |
+| R4 | Benchmarking: retrieval (Recall@k, MRR) + generation, ≥ 50 questions | `eval/` (150 questions, 300 in the hard set), `eval/results/` | done |
+| R5 | Web interface | `src/steb/web/app.py` (Streamlit) | done |
+| R6 | Ingestion pipeline with metadata and updates | `src/steb/ingest` (`steb run`, `steb ingest` with updates and `--prune`), `src/steb/store` | done |
+| R7 | Fine-tuning experiment vs baseline | `finetune/`, `eval/results/finetune_*.json` | done |
 
 ## Setup
 
@@ -95,14 +96,46 @@ Tools: `search_past_errors`, `search_knowledge_base`, `get_fix`, `record_error`,
 `list_recent_errors`, `ask_steb`. See [docs/mcp.md](docs/mcp.md) for other clients and
 `uv run python -m steb.mcp_client` for a scripted demo.
 
+### Knowledge base (Stack Overflow)
+
+```bash
+uv run python eval/scripts/fetch_stackoverflow.py                      # ~400 Q&As, CC BY-SA
+uv run steb ingest data/raw/stackoverflow.jsonl --source stackoverflow  # re-run: only changes
+uv run steb ingest data/raw/stackoverflow.jsonl --source stackoverflow --prune  # + delete removed
+```
+
+### Demo memory (bug zoo)
+
+```bash
+uv run python eval/scripts/03-build_memory.py   # 24 real errors + their fixes, as if you hit them
+uv run steb run -- python eval/bug_zoo/cases/key_error_config/buggy.py   # "seen this error before"
+```
+
+### Web UI
+
+```bash
+uv run streamlit run src/steb/web/app.py
+```
+
+Pages: **Ask** (cited answer + agent trace), **Memory** (filters, timeline, record details),
+**Search** (raw retrieval scores), **Benchmarks** (results files).
+
 ### Benchmarks
 
 ```bash
-uv run python eval/scripts/run_retrieval.py --dataset eval/datasets/<name>
+uv run python eval/scripts/run_retrieval.py --dataset eval/datasets/zoo_hard   # Recall@k, MRR
+uv run python eval/scripts/run_generation.py                                   # agent end to end
+uv run python finetune/compare.py                                              # base vs fine-tuned
 ```
 
-writes `eval/results/retrieval_<name>_<timestamp>.json` (Recall@1/3/5/10, MRR, per category,
-latency, git commit, config). See [eval/README.md](eval/README.md) for the dataset format.
+Each writes a results file to `eval/results/` with the git commit and the configuration. Headline
+results (from those files, see [docs/report.md](docs/report.md)):
+
+| | |
+|---|---|
+| Retrieval, 412 docs / 240 answerable queries | dense (normalized) MRR **0.950**, R@1 0.917; raw text MRR 0.836; exact fingerprint 0.423 |
+| Agent, 300 queries | abstention accuracy **0.910**, citation precision 0.977, fix correctness 0.917 |
+| Fine-tuning | same ranking (MRR 0.948), unanswerable confidence 0.59 → 0.50 (better abstention signal) |
 
 ## Repository layout
 
@@ -121,15 +154,15 @@ tests/
 |---|---|---|
 | 0 | Scaffolding, tooling, pitch | done |
 | 1 | Capture CLI, SQLite store, normalization, fingerprinting, secret redaction | done |
-| 2 | Bug zoo + personal memory + eval dataset v1 | todo |
-| 3 | External KB ingestion with dedup and incremental updates | todo |
-| 4 | Hybrid retrieval (exact, BM25, dense, RRF, rerank) + retrieval benchmark | done (harness; results need the Phase 2 dataset) |
+| 2 | Bug zoo + personal memory + eval dataset v1 | done |
+| 3 | External KB ingestion with dedup and incremental updates | done |
+| 4 | Hybrid retrieval (exact, BM25, dense, RRF, rerank) + retrieval benchmark | done |
 | 5 | LangGraph agent with corrective loop, cited generation, citation verification | done |
 | 6 | MCP server + demo client | done |
-| 7 | Generation benchmark | todo |
-| 8 | Embedding fine-tuning, base vs fine-tuned | todo |
-| 9 | Streamlit web UI | todo |
-| 10 | Hardening, report, demo | todo |
+| 7 | Generation benchmark | done |
+| 8 | Embedding fine-tuning, base vs fine-tuned | done |
+| 9 | Streamlit web UI | done |
+| 10 | Hardening, report, demo | done |
 
 ## Team
 
@@ -143,6 +176,8 @@ tests/
 ## Documentation
 
 - [docs/pitch.md](docs/pitch.md) — the idea and why it matters
+- [docs/report.md](docs/report.md) — results tables, findings and limitations (report material)
+- [docs/demo.md](docs/demo.md) — live demo script
 - [docs/architecture.md](docs/architecture.md) — system design
 - [docs/decisions.md](docs/decisions.md) — design decision log
 - [docs/data.md](docs/data.md) — data sources and licenses

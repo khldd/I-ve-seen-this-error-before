@@ -130,5 +130,32 @@ FastMCP over stdio (`steb-mcp`). Tools: `search_past_errors`, `search_knowledge_
 (imports, model loading) before reading stdin. `python -m steb.mcp_client` is a demo client
 using the official SDK: record an error, link a fix, then search a variant and ask the agent.
 
-### Web UI (`src/steb/web`)
-_TODO (Phase 9)._
+### External knowledge base (`src/steb/ingest/external.py`)
+
+`steb ingest <file> --source stackoverflow|github` loads JSON / JSON Lines documents (id, title,
+body, answer, url, tags, author, license). Each goes through the same pipeline as a captured
+error (redact -> parse -> normalize -> fingerprint) and is stored as a record with
+`source=stackoverflow`, keyed by `<source>:<id>`. Re-ingesting is incremental: unchanged
+documents (same content hash) are skipped, changed ones are updated in place and re-embedded by
+the next index sync, and `--prune` deletes documents that disappeared from the file. The answer
+author and license are appended to the stored solution so citations keep the CC BY-SA
+attribution. `eval/scripts/fetch_stackoverflow.py` builds such a file from the Stack Exchange
+API.
+
+### Web UI (`src/steb/web/app.py`)
+
+Streamlit app over the same store and tool layer as the CLI and MCP server (one `StebTools`
+instance per server process, models loaded once). Pages: Ask (agent answer, citations, trace and
+verification report), Memory (filters on source / status / project / language, text filter,
+timeline of occurrences, most frequent exception types, record details with fixes, diffs and
+occurrences), Search (raw retrieval with per-retriever ranks and scores) and Benchmarks (tables
+and charts read from `eval/results/`).
+
+### Evaluation (`src/steb/zoo`, `eval/`, `finetune/`)
+
+`steb.zoo` turns the bug zoo into a demo memory (`build_memory`, through the real `steb run`
+code path), the frozen question set (`build_questions`: real errors from 5 variants per bug) and
+benchmark datasets in the format of `steb.retrieval.benchmark`. `eval/scripts/run_generation.py`
+runs the agent on every query against a store built from the dataset. `finetune/` prepares
+triplets split by bug, trains the embedding model and compares it with the base model through
+the same retrieval harness. Results: [report.md](report.md)._

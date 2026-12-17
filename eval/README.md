@@ -2,16 +2,28 @@
 
 Benchmarks for steb (requirement R4).
 
-- `bug_zoo/` — reproducible small scripts that trigger common real errors, each with a pinned
-  version and a reference fix. Run through `steb run` to build a realistic personal memory.
-  *(Phase 2, Haider)*
+- `bug_zoo/` — 30 small scripts (`cases/<id>/buggy.py` + `fixed.py`) that trigger real errors,
+  described in `catalog.json` (category, exception, reference fix note, identifiers to rename,
+  whether the bug goes into the memory). 24 are in the memory, 6 are held out.
 - `datasets/` — frozen evaluation datasets. Tracked in git.
+  - `questions.jsonl` — 150 questions: every bug re-run in 5 variants (other path, Windows
+    paths, shifted lines, renamed functions, all combined); 120 answerable, 30 unanswerable.
+  - `zoo/` — benchmark format: memory = original errors of the 24 bugs, queries = the 150.
+  - `zoo_hard/` — same + 388 Stack Overflow distractors + message-only copies (300 queries). The
+    corpus is rebuilt locally (Stack Overflow text is not committed; ids in
+    `stackoverflow_ids.txt`).
+  - `zoo_ft_test/` — queries of the fine-tuning test split (corpus rebuilt locally).
   - `smoke/` — 12 documents / 16 queries, hand-written, **only** to test the harness
     (`tests/test_benchmark.py`). Never report its numbers.
 - `scripts/` — benchmark runners:
+  - `01-generate_questions.py` — runs the zoo in every variant -> `questions.jsonl`;
+  - `02-build_zoo_dataset.py` — builds `zoo/` and `zoo_hard/`;
+  - `03-build_memory.py` — fills your real steb memory with the zoo (demo);
+  - `fetch_stackoverflow.py` — downloads the Stack Overflow knowledge base;
   - `run_retrieval.py` — retrieval benchmark (Recall@k, MRR, ablations);
-  - `make_smoke_dataset.py` — regenerates `datasets/smoke/`;
-  - `run_generation.py` — generation benchmark *(Phase 7, Haider)*.
+  - `run_generation.py` — generation benchmark (abstention, citation precision / recall, fix
+    correctness, groundedness, latency; optional LLM-as-judge);
+  - `make_smoke_dataset.py` — regenerates `datasets/smoke/`.
 - `results/` — results files produced by the scripts, each logged with the git commit hash and
   config. Tracked in git. **Every number in the report must come from a file here.**
 
