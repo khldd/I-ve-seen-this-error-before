@@ -1,0 +1,732 @@
+{
+  "benchmark": "finetune_comparison",
+  "dataset": "zoo_ft_test",
+  "n_queries": 180,
+  "created_at": "2026-12-17T11:32:03+00:00",
+  "git": {
+    "commit": "a3582d628e8f635698403f3bff504a3061b45c0f",
+    "dirty": false
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_seq_length": 256,
+    "base_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "train_rows": 423,
+    "seconds": 1016
+  },
+  "split": {
+    "seed": 13,
+    "train_bugs": [
+      "attribute_error_none_match",
+      "import_error_moved_name",
+      "module_not_found_package",
+      "removed_collections_mapping",
+      "removed_inspect_getargspec",
+      "runtime_dict_changed_size",
+      "subprocess_timeout_expired",
+      "syntax_error_unclosed_paren",
+      "type_error_concat_int",
+      "type_error_missing_argument",
+      "type_error_unsupported_operand",
+      "zero_division_empty_list"
+    ],
+    "test_bugs": [
+      "file_not_found_relative",
+      "index_error_empty_results",
+      "json_decode_single_quotes",
+      "key_error_config",
+      "name_error_typo",
+      "recursion_missing_base",
+      "removed_asyncio_coroutine",
+      "unbound_local_counter",
+      "unicode_decode_utf16",
+      "unpack_too_many_values",
+      "value_error_int_parse",
+      "zip_strict_length_mismatch"
+    ],
+    "held_out": [
+      "key_error_environment",
+      "overflow_math_exp",
+      "type_error_none_subscript",
+      "type_error_unhashable_list",
+      "value_error_math_domain",
+      "runtime_generator_stopiteration"
+    ]
+  },
+  "base": {
+    "benchmark": "retrieval",
+    "dataset": "zoo_ft_test",
+    "created_at": "2026-12-17T11:31:28+00:00",
+    "git": {
+      "commit": "a3582d628e8f635698403f3bff504a3061b45c0f",
+      "dirty": false
+    },
+    "config": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "reranker_model": null,
+      "rrf_k": 60,
+      "n_corpus_docs": 412,
+      "n_records_after_dedup": 412,
+      "n_queries": 180
+    },
+    "results": [
+      {
+        "config": "dense/normalized",
+        "mode": "dense",
+        "text_mode": "normalized",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.9166666666666666,
+          "recall@3": 0.9583333333333334,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9479166666666666
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.625
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.75
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.5875,
+          "mean_top_confidence_answerable": 0.918
+        },
+        "latency_ms": {
+          "median": 14.76,
+          "mean": 15.77,
+          "index_seconds": 28.43
+        }
+      },
+      {
+        "config": "hybrid/normalized",
+        "mode": "hybrid",
+        "text_mode": "normalized",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.875,
+          "recall@3": 0.9583333333333334,
+          "recall@5": 0.9583333333333334,
+          "recall@10": 1.0,
+          "mrr": 0.9166666666666666
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 0.75,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8333333333333334
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.75
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 1.0,
+            "mrr": 0.5833333333333333
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.5492,
+          "mean_top_confidence_answerable": 0.9312
+        },
+        "latency_ms": {
+          "median": 16.49,
+          "mean": 17.22,
+          "index_seconds": 0.0
+        }
+      },
+      {
+        "config": "dense/raw",
+        "mode": "dense",
+        "text_mode": "raw",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.8166666666666667,
+          "recall@3": 0.875,
+          "recall@5": 0.875,
+          "recall@10": 0.875,
+          "mrr": 0.8458333333333333
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 0.3,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.4
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 0.75,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.875
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.5799,
+          "mean_top_confidence_answerable": 0.8588
+        },
+        "latency_ms": {
+          "median": 15.72,
+          "mean": 17.56,
+          "index_seconds": 11.8
+        }
+      }
+    ]
+  },
+  "finetuned": {
+    "benchmark": "retrieval",
+    "dataset": "zoo_ft_test",
+    "created_at": "2026-12-17T11:32:03+00:00",
+    "git": {
+      "commit": "a3582d628e8f635698403f3bff504a3061b45c0f",
+      "dirty": false
+    },
+    "config": {
+      "embedding_model": "C:\\Users\\KHLD-WLH\\Desktop\\khaled\\fac\\I-ve-seen-this-error-before\\finetune\\outputs\\model",
+      "reranker_model": null,
+      "rrf_k": 60,
+      "n_corpus_docs": 412,
+      "n_records_after_dedup": 412,
+      "n_queries": 180
+    },
+    "results": [
+      {
+        "config": "dense/normalized",
+        "mode": "dense",
+        "text_mode": "normalized",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.9166666666666666,
+          "recall@3": 0.9583333333333334,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.9479166666666666
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 0.75,
+            "recall@3": 0.75,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8125
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.75
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.4967,
+          "mean_top_confidence_answerable": 0.9168
+        },
+        "latency_ms": {
+          "median": 15.1,
+          "mean": 16.42,
+          "index_seconds": 12.14
+        }
+      },
+      {
+        "config": "hybrid/normalized",
+        "mode": "hybrid",
+        "text_mode": "normalized",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.8,
+          "recall@3": 0.9583333333333334,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 0.8805555555555556
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 0.7,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.8083333333333333
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.75
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 0.0,
+            "recall@3": 0.5,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.35
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 0.85,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.925
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.4502,
+          "mean_top_confidence_answerable": 0.9271
+        },
+        "latency_ms": {
+          "median": 17.97,
+          "mean": 18.2,
+          "index_seconds": 0.0
+        }
+      },
+      {
+        "config": "dense/raw",
+        "mode": "dense",
+        "text_mode": "raw",
+        "overall": {
+          "n": 120,
+          "recall@1": 0.8083333333333333,
+          "recall@3": 0.8666666666666667,
+          "recall@5": 0.8666666666666667,
+          "recall@10": 0.8666666666666667,
+          "mrr": 0.8375
+        },
+        "per_category": {
+          "arithmetic": {
+            "n": 0
+          },
+          "attribute_none": {
+            "n": 0
+          },
+          "encoding": {
+            "n": 10,
+            "recall@1": 0.4,
+            "recall@3": 0.4,
+            "recall@5": 0.4,
+            "recall@10": 0.4,
+            "mrr": 0.4
+          },
+          "file_path": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "key_index": {
+            "n": 20,
+            "recall@1": 0.75,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 0.875
+          },
+          "name": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "parsing": {
+            "n": 10,
+            "recall@1": 0.5,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.5
+          },
+          "recursion": {
+            "n": 10,
+            "recall@1": 0.3,
+            "recall@3": 0.5,
+            "recall@5": 0.5,
+            "recall@10": 0.5,
+            "mrr": 0.4
+          },
+          "removed_api": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "runtime": {
+            "n": 0
+          },
+          "shape": {
+            "n": 10,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "type_value": {
+            "n": 20,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "unanswerable": {
+          "n": 60,
+          "mean_top_confidence": 0.4808,
+          "mean_top_confidence_answerable": 0.8761
+        },
+        "latency_ms": {
+          "median": 15.28,
+          "mean": 18.02,
+          "index_seconds": 12.08
+        }
+      }
+    ]
+  }
+}
