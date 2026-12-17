@@ -1,6 +1,6 @@
 # Architecture
 
-> Stub (Phase 0). Sections are filled in as each phase lands.
+> Phases 1, 4, 5 and 6 are implemented. Sections for later phases are filled in as they land.
 
 ## Overview
 
@@ -22,47 +22,113 @@
      Claude Code / Desktop / VS Code    CLI `steb ask`, Streamlit web UI
 ```
 
-## Agent graph (sketch, to be refined in Phase 5)
+## Agent graph (`src/steb/agent/graph.py`)
 
 ```
-parse_error
-  -> normalize_and_fingerprint
-  -> exact_match_lookup
-       hit  -> answer_from_memory ------------------------------+
-       miss -> hybrid_retrieve (memory + KB)                    |
-                 -> grade_relevance                             |
-                      weak   -> rewrite_query | external_search |
-                                (loop back, max N iterations)   |
-                      strong -> generate_with_citations <-------+
-                                  -> verify_citations
-                                       -> final answer | honest abstention
+START -> parse_error -> exact_match_lookup
+           exact hit -> generate_with_citations
+           miss      -> hybrid_retrieve (memory + KB) -> grade_relevance
+                          strong           -> generate_with_citations
+                          weak, loops left -> rewrite_query -> hybrid_retrieve
+                          weak, no loops   -> abstain
+         generate_with_citations -> verify_citations
+           verified          -> END
+           nothing supported -> abstain -> END
 ```
 
 ## Components
 
 ### Capture (`src/steb/capture`)
-_TODO (Phase 1)._
 
-### Ingestion: redaction, normalization, fingerprinting, dedup (`src/steb/ingest`)
-_TODO (Phases 1, 3)._
+`steb run -- <cmd>` starts the command from an argument list (`subprocess.Popen`, no shell).
+stdout is inherited; stderr is teed to the terminal and to a capped buffer that keeps the tail
+(where the exception is). On a non-zero exit with stderr output, the context is collected
+(`context.py`): command, cwd, project (git repository name, else directory name), git branch /
+commit / dirty flag, OS, Python version, a language guess from the command, and the versions of
+the packages that appear in the stack trace. Versions are read from the `*.dist-info` folder next
+to each `site-packages` frame (Node: `node_modules/<pkg>/package.json`); nothing is guessed.
+When a command that failed before now succeeds, `steb run` suggests `steb fix <id> --commit HEAD`.
+`steb fix` resolves the commit, stores its redacted diff (`git show`, capped), a note and a URL,
+and marks the record resolved.
+
+### Ingestion: redaction, parsing, normalization, fingerprinting (`src/steb/ingest`)
+
+`pipeline.process()` = `redact -> parse -> normalize -> fingerprint -> content hash`.
+
+- **Redaction** (`redact.py`): ordered regex rules for private keys, JWTs, AWS / GitHub / Slack /
+  OpenAI / Anthropic / Google keys, bearer tokens, URL credentials, secret-named assignments,
+  emails and home-directory user names, plus the local login name. Idempotent.
+- **Parsing** (`parse.py`): Python tracebacks (chained exceptions keep the final one and record
+  the chain; `SyntaxError` blocks), pytest short tracebacks, Node.js stacks (reordered outermost
+  first), and a generic fallback (`XxxError: ...`, `error[E..]:`, `panic:`). Frames are classified
+  as user or library frames (site-packages, stdlib, `<frozen>`, node_modules, `node:`).
+- **Normalization** (`normalize.py`): absolute paths -> file name (or the path inside
+  site-packages / node_modules), line numbers, addresses, UUIDs, timestamps, temp names, long
+  numbers and hashes -> placeholders. `message_template()` also replaces numbers and quoted
+  values but keeps quoted identifiers.
+- **Fingerprint** (`fingerprint.py`): SHA-256 (16 hex) of language, exception type, message
+  template and the innermost library frame. User frames are excluded (see
+  [decisions](decisions.md)).
 
 ### Store and index sync (`src/steb/store`)
-_TODO (Phases 1, 3, 4)._
+
+SQLite, schema versioned with `PRAGMA user_version`:
+
+| Table | Content |
+|---|---|
+| `records` | one row per distinct error per `(source, project, dedup_key)`: redacted raw text, normalized text, exception type, message + template, language, main library, package versions, OS, status, occurrence count, first/last seen, content hash, and for KB documents title / URL / solution / external id / tags; `created_at`, `updated_at` |
+| `occurrences` | every hit: timestamp, command, cwd, branch, commit, exit code |
+| `fixes` | commit sha, redacted diff, note, URL |
+| `records_fts` | FTS5 index (BM25) over exception type, title, library, solution, normalized and raw text; maintained by triggers |
+| `embeddings` | one vector per record, model and text mode, with the record's `updated_at` at embedding time |
+
+Update paths: a repeated error increments `occurrence_count` and appends an occurrence; linking
+or removing a fix and re-ingesting a changed external document bump `updated_at` (strictly
+increasing), which makes the dense index re-embed that record on the next sync; deletes cascade
+to occurrences, fixes and embeddings, and the FTS triggers remove the row from the BM25 index.
 
 ### Retrieval (`src/steb/retrieval`)
-_TODO (Phase 4)._
+
+`Retriever.search(error_text, mode, filters, packages)`:
+
+1. The query goes through the same pipeline (`text.analyze_query`).
+2. Metadata filters (language, library, project, source, status) select allowed record ids.
+3. **exact**: records with the same fingerprint; **bm25**: FTS5 `bm25()` with column weights
+   (exception type x3); **dense**: cosine similarity over the stored embeddings.
+4. Reciprocal Rank Fusion (k = 60, exact weight 3: an exact match always ranks first).
+5. `hybrid_rerank`: a cross-encoder rescores the top 20 (exact matches stay first).
+6. Version awareness: hits whose recorded major version of a shared package differs from the
+   caller's are annotated (`version_check: mismatch`) and demoted (x0.8).
+
+Each hit has a `confidence` in [0, 1] (exact 1.0, else reranker probability, else cosine).
+Text modes `normalized` / `raw` support the raw-vs-normalized ablation.
+
+### Benchmarks (`src/steb/retrieval/benchmark.py`, `eval/`)
+
+Dataset format: `corpus.jsonl` + `queries.jsonl` (documented in `benchmark.py` and
+`eval/README.md`). The harness ingests the corpus through the real pipeline into an in-memory
+store, runs each configuration (exact, bm25, dense, hybrid, hybrid_rerank; normalized and raw)
+and writes `eval/results/retrieval_<dataset>_<timestamp>.json` with Recall@1/3/5/10, MRR, per
+category, unanswerable-query confidence, latency, git commit and config.
 
 ### Agent (`src/steb/agent`)
-_TODO (Phase 5)._
+
+See the graph above. Tools are reached through a backend: `InProcessBackend` (direct calls) or
+`MCPBackend` (spawns `steb-mcp`, tools loaded with `langchain-mcp-adapters`). Grading compares
+the best hit's confidence with `RELEVANCE_THRESHOLD`. The rewrite step asks the LLM for a
+cleaner query (or uses the message template without an LLM) and drops the project filter.
+Generation shows at most `AGENT_CONTEXT_HITS` sources and requires `[#id]` citations on every
+sentence. Verification (`citations.py`) drops sentences that cite unknown ids or whose cited
+source does not support them, repairs clearly supported uncited sentences, and abstains if
+nothing survives. Providers: Anthropic (default), Ollama, OpenAI (optional), or none
+(extractive answers; also the automatic fallback on any LLM error).
 
 ### MCP server and client (`src/steb/mcp_server`, `src/steb/mcp_client`)
 
-Planned tools: `search_past_errors`, `get_fix`, `record_error`, `link_fix`,
-`search_knowledge_base`. _TODO (Phase 6)._
+FastMCP over stdio (`steb-mcp`). Tools: `search_past_errors`, `search_knowledge_base`,
+`get_fix`, `record_error`, `link_fix`, `list_recent_errors`, `ask_steb`. The server warms up
+(imports, model loading) before reading stdin. `python -m steb.mcp_client` is a demo client
+using the official SDK: record an error, link a fix, then search a variant and ask the agent.
 
 ### Web UI (`src/steb/web`)
 _TODO (Phase 9)._
-
-## Data model
-
-_TODO (Phase 1): record schema, fix schema, metadata fields, fingerprint definition._
