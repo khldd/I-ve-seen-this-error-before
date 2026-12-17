@@ -166,7 +166,30 @@ class Retriever:
         """Create the retriever."""
         self.store = store
         self.settings = settings or get_settings()
-        self.dense = DenseIndex(store, embedder, text_mode)
+        if self.settings.dense_backend == "qdrant":
+
+            from steb.retrieval.qdrant_index import QdrantIndex
+
+            self.dense = QdrantIndex(
+                store,
+                embedder,
+                text_mode,
+            )
+
+        elif self.settings.dense_backend == "sqlite":
+
+            self.dense = DenseIndex(
+                store,
+                embedder,
+                text_mode,
+            )
+
+        else:
+
+            raise ValueError(
+                f"Unknown dense backend: "
+                f"{self.settings.dense_backend}"
+            )
         self._reranker = reranker
         self.text_mode: TextMode = text_mode
 

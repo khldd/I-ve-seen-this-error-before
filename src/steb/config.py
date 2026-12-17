@@ -57,6 +57,8 @@ class Settings(BaseSettings):
     retrieval_top_k: int = 5
     rrf_k: int = 60
 
+    dense_backend: str = "sqlite"
+
     agent_max_corrective_loops: int = 2
     agent_retrieval_mode: str = "hybrid_rerank"
     agent_context_hits: int = 4
