@@ -145,3 +145,16 @@ Format: date, decision, alternatives considered, why.
   `langchain-ollama` (agent, LLM providers), `mcp` + `langchain-mcp-adapters` (MCP server and
   client). `langchain-openai` is optional and not installed. On Linux, `uv sync` installs the
   CUDA build of PyTorch by default; a CPU-only index can be configured if that is too large.
+
+### 2026-12-17 — One Phase 1 implementation: merging two parallel versions
+
+- **Decision**: Phase 1 was implemented twice in parallel: once on `main` (`store/database.py`,
+  `commands.py`, `capture/git.py`, merged 2026-11-10) and once locally as the base of the
+  retrieval, agent and MCP work (`store/sqlite.py`, `ingest/pipeline.py`, `capture/service.py`).
+  When merging, we kept the second one and removed the first; the design decisions recorded above
+  for the first version (redaction inside the store, labelled placeholders, path normalization,
+  precision-first fingerprints, `user_version` schema versioning, live streaming capture) all
+  carry over to the kept version.
+- **Alternatives**: port phases 4-6 onto the `main` version; keep both stores.
+- **Why**: the retrieval indexes (FTS5, embeddings), the agent and the MCP tools already depend on
+  the kept store; two stores would mean two sources of truth.

@@ -137,8 +137,8 @@ tests/
 |---|---|
 | Khaled | Capture & store, normalization/fingerprinting/redaction, retrieval, LangGraph agent, MCP |
 | Haider | Bug zoo & eval datasets, external KB ingestion, generation benchmark, fine-tuning, web UI |
-| Ikram | Supporting tasks: redaction/parser test corpus, MCP client setup docs, report related work ([docs/team-tasks.md](docs/team-tasks.md)) |
-| Malek | Supporting tasks: cross-platform testing, demo script, report figures ([docs/team-tasks.md](docs/team-tasks.md)) |
+| Ikram Ferchichi | Evaluation: bug zoo, questions and qrels, external KB ingestion prototype; supporting tasks ([docs/team-tasks.md](docs/team-tasks.md)) |
+| Malak Ghannouchi | Supporting tasks: cross-platform testing, demo script, report figures ([docs/team-tasks.md](docs/team-tasks.md)) |
 
 ## Documentation
 
