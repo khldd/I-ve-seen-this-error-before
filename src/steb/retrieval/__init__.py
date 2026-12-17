@@ -1,6 +1,7 @@
-"""Hybrid retrieval over the personal memory and the external knowledge base.
+"""Retrieval: exact fingerprint match, BM25, dense embeddings, RRF fusion and reranking.
 
-Planned responsibility (Phase 4): exact fingerprint match, BM25, dense embedding search,
-Reciprocal Rank Fusion, optional cross-encoder reranking, version-aware scoring, and metadata
-filters (language, library, library version, project, source, resolved status).
+:class:`steb.retrieval.hybrid.Retriever` is the entry point. Metadata filters (language,
+library, project, source, status) and version awareness are applied there.
+:mod:`~steb.retrieval.benchmark` and :mod:`~steb.retrieval.metrics` implement the retrieval
+benchmark (Recall@k, MRR, ablations).
 """
