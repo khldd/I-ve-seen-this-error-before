@@ -20,6 +20,7 @@ dependencies = [
     "mcp>=1.30.0",
     "pydantic-settings>=2.16.3",
     "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
     "typer>=0.29.2",
 ]
 
@@ -31,6 +32,10 @@ steb-mcp = "steb.mcp_server:main"
 dev = [
     "pytest>=8.3",
     "ruff>=0.8",
+]
+finetune = [
+    "accelerate>=1.16.0",
+    "datasets>=5.2.0",
 ]
 
 [build-system]
