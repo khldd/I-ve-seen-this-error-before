@@ -88,6 +88,10 @@ index and the embeddings.
 
 ### MCP (Claude Code, Claude Desktop, VS Code)
 
+The repo has a `.mcp.json`: start Claude Code in this folder with `MCP_TIMEOUT=120000 claude`
+(PowerShell: `$env:MCP_TIMEOUT = "120000"; claude`), because the server loads its models before
+answering (~20 s). From elsewhere:
+
 ```bash
 claude mcp add steb -- uv run --directory /path/to/this/repo steb-mcp
 ```
@@ -178,6 +182,7 @@ tests/
 - [docs/pitch.md](docs/pitch.md) — the idea and why it matters
 - [docs/report.md](docs/report.md) — results tables, findings and limitations (report material)
 - [docs/demo.md](docs/demo.md) — live demo script
+- [docs/handoff.md](docs/handoff.md) — step-by-step testing checklist for teammates
 - [docs/architecture.md](docs/architecture.md) — system design
 - [docs/decisions.md](docs/decisions.md) — design decision log
 - [docs/data.md](docs/data.md) — data sources and licenses

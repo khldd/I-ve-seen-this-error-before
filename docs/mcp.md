@@ -44,6 +44,17 @@ Or a project-scoped `.mcp.json`:
 The server's instructions tell the agent to call `search_past_errors` with the full error output
 before trying to fix a failing command.
 
+**Start-up timeout.** The server loads PyTorch and two models *before* it answers the MCP
+handshake (~20 s on a laptop CPU, more on a cold start). Claude Code gives up after 30 s by
+default and reports `connection timed out`. Start Claude Code with a longer timeout:
+
+```powershell
+$env:MCP_TIMEOUT = "120000"; claude
+```
+
+(bash: `MCP_TIMEOUT=120000 claude`). Loading the models in a background thread after the
+handshake would avoid this, but on Windows it deadlocks (see `docs/decisions.md`).
+
 ## Claude Desktop
 
 Add the same `steb` entry under `mcpServers` in `claude_desktop_config.json`

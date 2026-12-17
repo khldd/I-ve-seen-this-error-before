@@ -176,3 +176,14 @@ Format: date, decision, alternatives considered, why.
 - **Alternatives**: keep the reranker probability with a high threshold; an LLM relevance grader.
 - **Limitation**: the threshold was chosen on the evaluation set itself, so the abstention
   numbers of the generation benchmark are optimistic; a held-out calibration set is future work.
+
+### 2026-12-17 — MCP server keeps loading its models before the handshake
+
+- **Decision**: `steb-mcp` still warms up (imports, embedding and reranker models) before
+  serving; clients that time out (Claude Code's default is 30 s) are started with a longer
+  timeout (`MCP_TIMEOUT=120000`), documented in `docs/mcp.md`.
+- **Alternative tried**: answer the handshake immediately and warm up in a background thread,
+  with tool calls waiting for it. On Windows the first tool call hung in 3 of 3 runs: loading the
+  PyTorch DLLs while the stdio reader thread is blocked on stdin deadlocks, the same problem
+  recorded on 2026-11-24.
+- **Why**: a slower first connection is better than a server that hangs during the demo.

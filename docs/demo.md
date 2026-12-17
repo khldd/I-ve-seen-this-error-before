@@ -53,8 +53,14 @@ steb does not pretend: it abstains or answers from Stack Overflow with the link.
 
 ## 4. MCP inside Claude Code (2 min) — requirement R2
 
-The repo ships a `.mcp.json`, so Claude Code started in this folder has the `steb` server
-(`claude mcp list` shows it; approve it on first start). Ask Claude Code:
+The repo ships a `.mcp.json`, so Claude Code started in this folder has the `steb` server.
+Start Claude Code with a longer MCP start-up timeout (the server loads its models first, ~20 s):
+
+```powershell
+$env:MCP_TIMEOUT = "120000"; claude
+```
+
+Approve the `steb` server on first start (`/mcp` shows it connected), then ask Claude Code:
 
 > Run `python eval/bug_zoo/cases/index_error_empty_results/buggy.py` and fix it.
 
