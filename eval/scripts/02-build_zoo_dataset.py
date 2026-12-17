@@ -12,11 +12,15 @@ question twice: in full and message-only (last line of the error). The query fil
 of Stack Overflow ids are tracked; the corpus is rebuilt locally because raw Stack Overflow data
 is not committed.
 
+The memory side of ``zoo`` is frozen: it is only regenerated with ``--rebuild`` (re-running the
+bugs gives new temporary folder names, so the raw text would change on every machine).
+
 Run from the repository root:   uv run python eval/scripts/02-build_zoo_dataset.py
 Then benchmark it:
     uv run python eval/scripts/run_retrieval.py --dataset eval/datasets/zoo_hard
 """
 
+import argparse
 from pathlib import Path
 
 from steb.zoo.build import (
@@ -32,10 +36,18 @@ ROOT = Path(__file__).resolve().parents[2]
 DATASETS = ROOT / "eval" / "datasets"
 KB_FILE = ROOT / "data" / "raw" / "stackoverflow.jsonl"
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--rebuild", action="store_true", help="re-run the bugs for a new corpus")
+args = parser.parse_args()
+
 cases = load_catalog()
 questions = read_jsonl(DATASETS / "questions.jsonl")
-corpus, queries = build_benchmark_dataset(cases, questions)
-write_jsonl(DATASETS / "zoo" / "corpus.jsonl", corpus)
+frozen = DATASETS / "zoo" / "corpus.jsonl"
+originals = None
+if frozen.is_file() and not args.rebuild:
+    originals = {str(d["doc_id"]): str(d["text"]) for d in read_jsonl(frozen)}
+corpus, queries = build_benchmark_dataset(cases, questions, originals)
+write_jsonl(frozen, corpus)
 write_jsonl(DATASETS / "zoo" / "queries.jsonl", queries)
 answerable = sum(bool(q["relevant"]) for q in queries)
 print(f"zoo: {len(corpus)} memory records, {len(queries)} queries ({answerable} answerable)")
