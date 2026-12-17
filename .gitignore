@@ -63,3 +63,6 @@ desktop.ini
 *~
 
 # Note: eval/results/ and eval/datasets/ are intentionally tracked (part of the deliverable).
+
+# Rebuilt locally from data/raw (Stack Overflow content is not committed)
+eval/datasets/zoo_hard/corpus.jsonl

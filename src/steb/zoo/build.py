@@ -156,6 +156,63 @@ def build_benchmark_dataset(
     return corpus, queries
 
 
+def message_only(error_text: str) -> str:
+    """Keep only the last line of an error (``KeyError: 'timeout'``), as people often paste it.
+
+    Args:
+        error_text: A full error text.
+
+    Returns:
+        Its last non-empty line.
+    """
+    lines = [line for line in error_text.strip().splitlines() if line.strip()]
+    return lines[-1].strip() if lines else ""
+
+
+def harder_queries(queries: list[dict[str, object]]) -> list[dict[str, object]]:
+    """Add a message-only copy of every query (no traceback, no frames: much less to match on).
+
+    Args:
+        queries: Query rows from :func:`build_benchmark_dataset`.
+
+    Returns:
+        The original rows followed by their ``message`` variants (qid suffixed with ``m``).
+    """
+    extra = [
+        {**q, "qid": f"{q['qid']}m", "query": message_only(str(q["query"])), "variant": "message"}
+        for q in queries
+    ]
+    return [*queries, *extra]
+
+
+def kb_distractors(path: Path) -> list[dict[str, object]]:
+    """Read a Stack Overflow knowledge file and turn it into benchmark corpus rows.
+
+    In the harder benchmark these documents are distractors: the questions are about the
+    developer's own past errors, so a Stack Overflow post never counts as the right answer.
+
+    Args:
+        path: A JSON Lines file written by ``eval/scripts/fetch_stackoverflow.py``.
+
+    Returns:
+        Corpus rows with ``source`` ``stackoverflow``.
+    """
+    rows = read_jsonl(path)
+    return [
+        {
+            "doc_id": f"so-{row['id']}",
+            "text": f"{row['title']}\n\n{row['body']}",
+            "source": "stackoverflow",
+            "title": row["title"],
+            "url": row.get("url"),
+            "solution": row.get("answer"),
+            "external_id": f"stackoverflow:{row['id']}",
+            "category": "kb",
+        }
+        for row in rows
+    ]
+
+
 def write_jsonl(path: Path, rows: list[dict[str, object]]) -> None:
     """Write one JSON object per line (UTF-8, Unix line ends)."""
     path.parent.mkdir(parents=True, exist_ok=True)
